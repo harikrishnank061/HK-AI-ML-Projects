@@ -1,0 +1,172 @@
+{
+  "project_slug": "18-energy-efficiency-building-load",
+  "title": "Building Energy Efficiency (Multi-Output)",
+  "domain": "Energy / Green Architecture",
+  "task_type": "Multi-Output Regression (Heating + Cooling)",
+  "dataset_source": "UCI Machine Learning Repository \u2014 Energy Efficiency (ENB2012_data.xlsx)",
+  "dataset_files": [
+    "ENB2012_data.xlsx"
+  ],
+  "rows_raw": 768,
+  "cols_raw": 10,
+  "rows_clean": 768,
+  "target_column": "heating_load, cooling_load",
+  "target_description": "Simultaneous prediction of Heating Load (Y1) and Cooling Load (Y2)",
+  "best_model": "XGBoost",
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "Heating_RMSE": 0.40882441690966886,
+    "Cooling_RMSE": 0.9073674347751282,
+    "Heating_R2": 0.9983964929429041,
+    "Cooling_R2": 0.9911143944108621,
+    "Avg_R2": 0.9947554436768831
+  },
+  "model_comparison": [
+    {
+      "Model": "XGBoost",
+      "CV_Avg_RMSE": 0.7054,
+      "CV_Avg_R2": 0.9934,
+      "Heating_RMSE": 0.4088,
+      "Cooling_RMSE": 0.9074,
+      "Avg_R2": 0.9948
+    },
+    {
+      "Model": "GradientBoosting",
+      "CV_Avg_RMSE": 0.7317,
+      "CV_Avg_R2": 0.9927,
+      "Heating_RMSE": 0.3978,
+      "Cooling_RMSE": 1.0516,
+      "Avg_R2": 0.9933
+    },
+    {
+      "Model": "LightGBM",
+      "CV_Avg_RMSE": 0.8784,
+      "CV_Avg_R2": 0.9903,
+      "Heating_RMSE": 0.437,
+      "Cooling_RMSE": 1.0683,
+      "Avg_R2": 0.9929
+    },
+    {
+      "Model": "RandomForest",
+      "CV_Avg_RMSE": 1.2211,
+      "CV_Avg_R2": 0.9779,
+      "Heating_RMSE": 0.491,
+      "Cooling_RMSE": 1.898,
+      "Avg_R2": 0.9794
+    },
+    {
+      "Model": "ExtraTrees",
+      "CV_Avg_RMSE": 1.2866,
+      "CV_Avg_R2": 0.9744,
+      "Heating_RMSE": 0.4689,
+      "Cooling_RMSE": 1.7393,
+      "Avg_R2": 0.9826
+    },
+    {
+      "Model": "SVR (MultiOutput)",
+      "CV_Avg_RMSE": 2.4597,
+      "CV_Avg_R2": 0.9338,
+      "Heating_RMSE": 1.9974,
+      "Cooling_RMSE": 2.488,
+      "Avg_R2": 0.9475
+    },
+    {
+      "Model": "Ridge (deg-2 Poly)",
+      "CV_Avg_RMSE": 2.5111,
+      "CV_Avg_R2": 0.9312,
+      "Heating_RMSE": 2.1898,
+      "Cooling_RMSE": 2.623,
+      "Avg_R2": 0.9399
+    },
+    {
+      "Model": "KNN",
+      "CV_Avg_RMSE": 2.5343,
+      "CV_Avg_R2": 0.9306,
+      "Heating_RMSE": 2.2379,
+      "Cooling_RMSE": 2.5041,
+      "Avg_R2": 0.9421
+    },
+    {
+      "Model": "LinearRegression",
+      "CV_Avg_RMSE": 3.0694,
+      "CV_Avg_R2": 0.8988,
+      "Heating_RMSE": 3.0254,
+      "Cooling_RMSE": 3.1454,
+      "Avg_R2": 0.9027
+    }
+  ],
+  "input_features": [
+    {
+      "name": "relative_compactness",
+      "type": "float",
+      "min": 0.62,
+      "median": 0.75,
+      "max": 0.98
+    },
+    {
+      "name": "surface_area",
+      "type": "float",
+      "min": 514.5,
+      "median": 673.75,
+      "max": 808.5
+    },
+    {
+      "name": "wall_area",
+      "type": "float",
+      "min": 245.0,
+      "median": 318.5,
+      "max": 416.5
+    },
+    {
+      "name": "roof_area",
+      "type": "float",
+      "min": 110.25,
+      "median": 183.75,
+      "max": 220.5
+    },
+    {
+      "name": "overall_height",
+      "type": "float",
+      "min": 3.5,
+      "median": 5.25,
+      "max": 7.0
+    },
+    {
+      "name": "orientation",
+      "type": "float",
+      "min": 2.0,
+      "median": 3.5,
+      "max": 5.0
+    },
+    {
+      "name": "glazing_area",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.25,
+      "max": 0.4
+    },
+    {
+      "name": "glazing_area_distribution",
+      "type": "float",
+      "min": 0.0,
+      "median": 3.0,
+      "max": 5.0
+    }
+  ],
+  "sample_input": {
+    "relative_compactness": 0.62,
+    "surface_area": 808.5,
+    "wall_area": 367.5,
+    "roof_area": 220.5,
+    "overall_height": 3.5,
+    "orientation": 2.0,
+    "glazing_area": 0.4,
+    "glazing_area_distribution": 3.0
+  },
+  "sample_prediction": {
+    "heating_load": 15.0,
+    "cooling_load": 16.6,
+    "actual_heating": 16.47,
+    "actual_cooling": 16.9
+  }
+}

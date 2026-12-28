@@ -1,0 +1,347 @@
+{
+  "project_slug": "11-telco-customer-churn-prediction",
+  "title": "Telco Customer Churn Prediction",
+  "domain": "Telecom / Customer Retention",
+  "task_type": "Binary Classification",
+  "dataset_source": "IBM Sample Data \u2014 Telco Customer Churn",
+  "dataset_files": [
+    "Telco-Customer-Churn.csv"
+  ],
+  "rows_raw": 7043,
+  "cols_raw": 21,
+  "rows_clean": 7043,
+  "target_column": "Churn_Flag",
+  "target_description": "0 = Retained, 1 = Churned (26.5% churn rate)",
+  "best_model": "GradientBoosting (Tuned)",
+  "optimal_threshold": 0.37,
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "Accuracy": 0.7863733144073811,
+    "Precision": 0.5798687089715536,
+    "Recall": 0.7085561497326203,
+    "F1": 0.6377858002406739,
+    "ROC_AUC": 0.8456883412126379,
+    "PR_AUC": 0.6629802041585003,
+    "Top25Pct_MRR_Capture": 0.6216,
+    "CV_ROC_AUC": 0.8493207438136154
+  },
+  "model_comparison": [
+    {
+      "Model": "XGBoost",
+      "CV_ROC_AUC": 0.8493,
+      "CV_PR_AUC": 0.6704,
+      "Test_Acc": 0.7459,
+      "Test_F1": 0.6239,
+      "Test_Recall": 0.7941,
+      "Test_ROC_AUC": 0.8461,
+      "Test_PR_AUC": 0.6602
+    },
+    {
+      "Model": "GradientBoosting",
+      "CV_ROC_AUC": 0.8493,
+      "CV_PR_AUC": 0.6705,
+      "Test_Acc": 0.8055,
+      "Test_F1": 0.5836,
+      "Test_Recall": 0.5134,
+      "Test_ROC_AUC": 0.8455,
+      "Test_PR_AUC": 0.6646
+    },
+    {
+      "Model": "LightGBM",
+      "CV_ROC_AUC": 0.8482,
+      "CV_PR_AUC": 0.6641,
+      "Test_Acc": 0.7559,
+      "Test_F1": 0.6333,
+      "Test_Recall": 0.7941,
+      "Test_ROC_AUC": 0.8435,
+      "Test_PR_AUC": 0.6565
+    },
+    {
+      "Model": "RandomForest",
+      "CV_ROC_AUC": 0.847,
+      "CV_PR_AUC": 0.6609,
+      "Test_Acc": 0.7622,
+      "Test_F1": 0.6323,
+      "Test_Recall": 0.7701,
+      "Test_ROC_AUC": 0.8426,
+      "Test_PR_AUC": 0.6522
+    },
+    {
+      "Model": "LogisticRegression",
+      "CV_ROC_AUC": 0.8458,
+      "CV_PR_AUC": 0.6599,
+      "Test_Acc": 0.7374,
+      "Test_F1": 0.613,
+      "Test_Recall": 0.7834,
+      "Test_ROC_AUC": 0.8416,
+      "Test_PR_AUC": 0.6338
+    },
+    {
+      "Model": "ExtraTrees",
+      "CV_ROC_AUC": 0.8362,
+      "CV_PR_AUC": 0.6419,
+      "Test_Acc": 0.7551,
+      "Test_F1": 0.6128,
+      "Test_Recall": 0.7299,
+      "Test_ROC_AUC": 0.8281,
+      "Test_PR_AUC": 0.6196
+    },
+    {
+      "Model": "DecisionTree",
+      "CV_ROC_AUC": 0.8294,
+      "CV_PR_AUC": 0.6146,
+      "Test_Acc": 0.7559,
+      "Test_F1": 0.6228,
+      "Test_Recall": 0.7594,
+      "Test_ROC_AUC": 0.8324,
+      "Test_PR_AUC": 0.6184
+    },
+    {
+      "Model": "SVC (RBF)",
+      "CV_ROC_AUC": 0.8267,
+      "CV_PR_AUC": 0.6068,
+      "Test_Acc": 0.7452,
+      "Test_F1": 0.6169,
+      "Test_Recall": 0.7727,
+      "Test_ROC_AUC": 0.8213,
+      "Test_PR_AUC": 0.5858
+    },
+    {
+      "Model": "GaussianNB",
+      "CV_ROC_AUC": 0.8199,
+      "CV_PR_AUC": 0.6086,
+      "Test_Acc": 0.6955,
+      "Test_F1": 0.5941,
+      "Test_Recall": 0.8396,
+      "Test_ROC_AUC": 0.8075,
+      "Test_PR_AUC": 0.5871
+    },
+    {
+      "Model": "KNN",
+      "CV_ROC_AUC": 0.8066,
+      "CV_PR_AUC": 0.5746,
+      "Test_Acc": 0.7693,
+      "Test_F1": 0.548,
+      "Test_Recall": 0.5267,
+      "Test_ROC_AUC": 0.8027,
+      "Test_PR_AUC": 0.5846
+    }
+  ],
+  "top_features": {
+    "tenure": 0.059,
+    "Contract": 0.0533,
+    "InternetService": 0.013,
+    "OnlineSecurity": 0.0054,
+    "TotalCharges": 0.0053,
+    "MonthlyCharges": 0.0044,
+    "TechSupport": 0.0042,
+    "PaymentMethod": 0.0035,
+    "PaperlessBilling": 0.0031,
+    "MultipleLines": 0.0022
+  },
+  "input_features": [
+    {
+      "name": "gender",
+      "type": "category",
+      "categories": [
+        "Female",
+        "Male"
+      ],
+      "default": "Male"
+    },
+    {
+      "name": "SeniorCitizen",
+      "type": "category",
+      "categories": [
+        "0",
+        "1"
+      ],
+      "default": "0"
+    },
+    {
+      "name": "Partner",
+      "type": "category",
+      "categories": [
+        "No",
+        "Yes"
+      ],
+      "default": "No"
+    },
+    {
+      "name": "Dependents",
+      "type": "category",
+      "categories": [
+        "No",
+        "Yes"
+      ],
+      "default": "No"
+    },
+    {
+      "name": "tenure",
+      "type": "float",
+      "min": 0.0,
+      "median": 29.0,
+      "max": 72.0
+    },
+    {
+      "name": "PhoneService",
+      "type": "category",
+      "categories": [
+        "No",
+        "Yes"
+      ],
+      "default": "Yes"
+    },
+    {
+      "name": "MultipleLines",
+      "type": "category",
+      "categories": [
+        "No",
+        "No phone service",
+        "Yes"
+      ],
+      "default": "No"
+    },
+    {
+      "name": "InternetService",
+      "type": "category",
+      "categories": [
+        "DSL",
+        "Fiber optic",
+        "No"
+      ],
+      "default": "Fiber optic"
+    },
+    {
+      "name": "OnlineSecurity",
+      "type": "category",
+      "categories": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "default": "No"
+    },
+    {
+      "name": "OnlineBackup",
+      "type": "category",
+      "categories": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "default": "No"
+    },
+    {
+      "name": "DeviceProtection",
+      "type": "category",
+      "categories": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "default": "No"
+    },
+    {
+      "name": "TechSupport",
+      "type": "category",
+      "categories": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "default": "No"
+    },
+    {
+      "name": "StreamingTV",
+      "type": "category",
+      "categories": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "default": "No"
+    },
+    {
+      "name": "StreamingMovies",
+      "type": "category",
+      "categories": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "default": "No"
+    },
+    {
+      "name": "Contract",
+      "type": "category",
+      "categories": [
+        "Month-to-month",
+        "One year",
+        "Two year"
+      ],
+      "default": "Month-to-month"
+    },
+    {
+      "name": "PaperlessBilling",
+      "type": "category",
+      "categories": [
+        "No",
+        "Yes"
+      ],
+      "default": "Yes"
+    },
+    {
+      "name": "PaymentMethod",
+      "type": "category",
+      "categories": [
+        "Bank transfer (automatic)",
+        "Credit card (automatic)",
+        "Electronic check",
+        "Mailed check"
+      ],
+      "default": "Electronic check"
+    },
+    {
+      "name": "MonthlyCharges",
+      "type": "float",
+      "min": 18.25,
+      "median": 70.35,
+      "max": 118.75
+    },
+    {
+      "name": "TotalCharges",
+      "type": "float",
+      "min": 18.8,
+      "median": 1397.475,
+      "max": 8684.8
+    }
+  ],
+  "sample_input": {
+    "gender": "Male",
+    "SeniorCitizen": "0",
+    "Partner": "Yes",
+    "Dependents": "Yes",
+    "tenure": 72,
+    "PhoneService": "Yes",
+    "MultipleLines": "Yes",
+    "InternetService": "Fiber optic",
+    "OnlineSecurity": "Yes",
+    "OnlineBackup": "Yes",
+    "DeviceProtection": "Yes",
+    "TechSupport": "Yes",
+    "StreamingTV": "Yes",
+    "StreamingMovies": "Yes",
+    "Contract": "Two year",
+    "PaperlessBilling": "Yes",
+    "PaymentMethod": "Credit card (automatic)",
+    "MonthlyCharges": 114.05,
+    "TotalCharges": 8468.2
+  },
+  "sample_prediction": {
+    "probability_churn": 0.0341,
+    "predicted_class": 0,
+    "threshold": 0.37,
+    "actual_class": 0
+  }
+}

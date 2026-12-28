@@ -1,0 +1,158 @@
+{
+  "project_slug": "08-banknote-authentication-detection",
+  "title": "Banknote Authentication Detection",
+  "domain": "Security / Forensics",
+  "task_type": "Binary Classification",
+  "dataset_source": "UCI Machine Learning Repository \u2014 Banknote Authentication",
+  "dataset_files": [
+    "data_banknote_authentication.txt"
+  ],
+  "rows_raw": 1372,
+  "cols_raw": 5,
+  "rows_clean": 1348,
+  "target_column": "class",
+  "target_description": "0 = Genuine Banknote, 1 = Counterfeit",
+  "best_model": "SVC RBF (Tuned)",
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "Accuracy": 1.0,
+    "Precision": 1.0,
+    "Recall": 1.0,
+    "F1": 1.0,
+    "ROC_AUC": 1.0,
+    "CV_F1": 1.0
+  },
+  "model_comparison": [
+    {
+      "Model": "SVC (RBF)",
+      "CV_Acc": 0.99907,
+      "CV_F1": 0.99898,
+      "CV_ROC_AUC": 1.0,
+      "Test_Acc": 1.0,
+      "Test_F1": 1.0,
+      "Test_ROC_AUC": 1.0
+    },
+    {
+      "Model": "MLPClassifier",
+      "CV_Acc": 0.99907,
+      "CV_F1": 0.99898,
+      "CV_ROC_AUC": 1.0,
+      "Test_Acc": 1.0,
+      "Test_F1": 1.0,
+      "Test_ROC_AUC": 1.0
+    },
+    {
+      "Model": "KNN",
+      "CV_Acc": 0.99722,
+      "CV_F1": 0.99694,
+      "CV_ROC_AUC": 0.99831,
+      "Test_Acc": 1.0,
+      "Test_F1": 1.0,
+      "Test_ROC_AUC": 1.0
+    },
+    {
+      "Model": "LogisticRegression",
+      "CV_Acc": 0.99443,
+      "CV_F1": 0.99388,
+      "CV_ROC_AUC": 0.99991,
+      "Test_Acc": 0.98519,
+      "Test_F1": 0.98387,
+      "Test_ROC_AUC": 1.0
+    },
+    {
+      "Model": "XGBoost",
+      "CV_Acc": 0.99444,
+      "CV_F1": 0.99386,
+      "CV_ROC_AUC": 0.99981,
+      "Test_Acc": 1.0,
+      "Test_F1": 1.0,
+      "Test_ROC_AUC": 1.0
+    },
+    {
+      "Model": "LightGBM",
+      "CV_Acc": 0.99259,
+      "CV_F1": 0.9919,
+      "CV_ROC_AUC": 0.99991,
+      "Test_Acc": 1.0,
+      "Test_F1": 1.0,
+      "Test_ROC_AUC": 1.0
+    },
+    {
+      "Model": "GradientBoosting",
+      "CV_Acc": 0.99258,
+      "CV_F1": 0.99187,
+      "CV_ROC_AUC": 0.99979,
+      "Test_Acc": 1.0,
+      "Test_F1": 1.0,
+      "Test_ROC_AUC": 1.0
+    },
+    {
+      "Model": "RandomForest",
+      "CV_Acc": 0.99165,
+      "CV_F1": 0.99087,
+      "CV_ROC_AUC": 0.99973,
+      "Test_Acc": 0.9963,
+      "Test_F1": 0.99592,
+      "Test_ROC_AUC": 1.0
+    },
+    {
+      "Model": "DecisionTree",
+      "CV_Acc": 0.97773,
+      "CV_F1": 0.9755,
+      "CV_ROC_AUC": 0.97928,
+      "Test_Acc": 0.9963,
+      "Test_F1": 0.99588,
+      "Test_ROC_AUC": 0.9959
+    },
+    {
+      "Model": "GaussianNB",
+      "CV_Acc": 0.84138,
+      "CV_F1": 0.81745,
+      "CV_ROC_AUC": 0.94256,
+      "Test_Acc": 0.84444,
+      "Test_F1": 0.83333,
+      "Test_ROC_AUC": 0.94572
+    }
+  ],
+  "input_features": [
+    {
+      "name": "variance",
+      "type": "float",
+      "min": -7.0421,
+      "median": 0.518735,
+      "max": 6.8248
+    },
+    {
+      "name": "skewness",
+      "type": "float",
+      "min": -13.7731,
+      "median": 2.33415,
+      "max": 12.9516
+    },
+    {
+      "name": "curtosis",
+      "type": "float",
+      "min": -5.2861,
+      "median": 0.605495,
+      "max": 17.9274
+    },
+    {
+      "name": "entropy",
+      "type": "float",
+      "min": -8.5482,
+      "median": -0.57889,
+      "max": 2.4495
+    }
+  ],
+  "sample_input": {
+    "variance": 5.1302,
+    "skewness": 8.6703,
+    "curtosis": -2.8913,
+    "entropy": -1.5086
+  },
+  "sample_prediction": {
+    "probability_counterfeit": 0.00093,
+    "label": "Genuine",
+    "actual_label": "Genuine"
+  }
+}

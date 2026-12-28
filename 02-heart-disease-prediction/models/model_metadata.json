@@ -1,0 +1,289 @@
+{
+  "project_slug": "02-heart-disease-prediction",
+  "title": "Heart Disease Prediction",
+  "domain": "Healthcare / Cardiology",
+  "task_type": "Binary Classification",
+  "dataset_source": "UCI Machine Learning Repository \u2014 Heart Disease (Cleveland Clinic)",
+  "dataset_files": [
+    "processed.cleveland.data"
+  ],
+  "rows_raw": 303,
+  "cols_raw": 14,
+  "rows_clean": 303,
+  "target_column": "target",
+  "target_description": "0 = No Coronary Artery Disease, 1 = Disease Present (num > 0)",
+  "best_model": "LogisticRegression (Tuned)",
+  "optimal_threshold": 0.54,
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "Accuracy": 0.9253731343283582,
+    "Precision": 0.9333333333333333,
+    "Recall": 0.9032258064516129,
+    "F1": 0.9180327868852459,
+    "ROC_AUC": 0.9632616487455197,
+    "PR_AUC": 0.9490816203611574,
+    "Brier_Score": 0.09397793351318352,
+    "CV_ROC_AUC": 0.898904428904429
+  },
+  "model_comparison": [
+    {
+      "Model": "LogisticRegression",
+      "CV_ROC_AUC": 0.8933,
+      "CV_ROC_Std": 0.0422,
+      "CV_F1": 0.7985,
+      "Test_Acc": 0.8806,
+      "Test_Prec": 0.8286,
+      "Test_Recall": 0.9355,
+      "Test_F1": 0.8788,
+      "Test_ROC_AUC": 0.9597,
+      "Brier": 0.0828
+    },
+    {
+      "Model": "ExtraTrees",
+      "CV_ROC_AUC": 0.8765,
+      "CV_ROC_Std": 0.0511,
+      "CV_F1": 0.7676,
+      "Test_Acc": 0.8657,
+      "Test_Prec": 0.8438,
+      "Test_Recall": 0.871,
+      "Test_F1": 0.8571,
+      "Test_ROC_AUC": 0.9471,
+      "Brier": 0.1019
+    },
+    {
+      "Model": "SVC (RBF)",
+      "CV_ROC_AUC": 0.8733,
+      "CV_ROC_Std": 0.0453,
+      "CV_F1": 0.7726,
+      "Test_Acc": 0.9254,
+      "Test_Prec": 0.8824,
+      "Test_Recall": 0.9677,
+      "Test_F1": 0.9231,
+      "Test_ROC_AUC": 0.9651,
+      "Brier": 0.0831
+    },
+    {
+      "Model": "RandomForest",
+      "CV_ROC_AUC": 0.8717,
+      "CV_ROC_Std": 0.0488,
+      "CV_F1": 0.7582,
+      "Test_Acc": 0.8955,
+      "Test_Prec": 0.8529,
+      "Test_Recall": 0.9355,
+      "Test_F1": 0.8923,
+      "Test_ROC_AUC": 0.9543,
+      "Brier": 0.0961
+    },
+    {
+      "Model": "GaussianNB",
+      "CV_ROC_AUC": 0.8686,
+      "CV_ROC_Std": 0.0555,
+      "CV_F1": 0.7408,
+      "Test_Acc": 0.7015,
+      "Test_Prec": 0.6222,
+      "Test_Recall": 0.9032,
+      "Test_F1": 0.7368,
+      "Test_ROC_AUC": 0.8584,
+      "Brier": 0.3058
+    },
+    {
+      "Model": "KNN",
+      "CV_ROC_AUC": 0.8686,
+      "CV_ROC_Std": 0.044,
+      "CV_F1": 0.7472,
+      "Test_Acc": 0.8806,
+      "Test_Prec": 0.8286,
+      "Test_Recall": 0.9355,
+      "Test_F1": 0.8788,
+      "Test_ROC_AUC": 0.9731,
+      "Brier": 0.0792
+    },
+    {
+      "Model": "GradientBoosting",
+      "CV_ROC_AUC": 0.8643,
+      "CV_ROC_Std": 0.0481,
+      "CV_F1": 0.7641,
+      "Test_Acc": 0.9104,
+      "Test_Prec": 0.8788,
+      "Test_Recall": 0.9355,
+      "Test_F1": 0.9062,
+      "Test_ROC_AUC": 0.9633,
+      "Brier": 0.0827
+    },
+    {
+      "Model": "XGBoost",
+      "CV_ROC_AUC": 0.8626,
+      "CV_ROC_Std": 0.0475,
+      "CV_F1": 0.7501,
+      "Test_Acc": 0.8657,
+      "Test_Prec": 0.8235,
+      "Test_Recall": 0.9032,
+      "Test_F1": 0.8615,
+      "Test_ROC_AUC": 0.9427,
+      "Brier": 0.0947
+    },
+    {
+      "Model": "LightGBM",
+      "CV_ROC_AUC": 0.8566,
+      "CV_ROC_Std": 0.0513,
+      "CV_F1": 0.7413,
+      "Test_Acc": 0.8806,
+      "Test_Prec": 0.8966,
+      "Test_Recall": 0.8387,
+      "Test_F1": 0.8667,
+      "Test_ROC_AUC": 0.9659,
+      "Brier": 0.0803
+    },
+    {
+      "Model": "DecisionTree",
+      "CV_ROC_AUC": 0.8104,
+      "CV_ROC_Std": 0.0922,
+      "CV_F1": 0.7292,
+      "Test_Acc": 0.7612,
+      "Test_Prec": 0.7273,
+      "Test_Recall": 0.7742,
+      "Test_F1": 0.75,
+      "Test_ROC_AUC": 0.8293,
+      "Brier": 0.1762
+    }
+  ],
+  "top_features": {
+    "ca": 0.0614,
+    "oldpeak": 0.0228,
+    "cp": 0.0222,
+    "exang": 0.0217,
+    "thal": 0.0141,
+    "sex": 0.0124,
+    "thalach": 0.0118,
+    "slope": 0.0088,
+    "trestbps": 0.0043,
+    "restecg": 0.0017
+  },
+  "input_features": [
+    {
+      "name": "age",
+      "type": "float",
+      "min": 29.0,
+      "median": 56.0,
+      "max": 77.0
+    },
+    {
+      "name": "sex",
+      "type": "float",
+      "min": 0.0,
+      "median": 1.0,
+      "max": 1.0
+    },
+    {
+      "name": "cp",
+      "type": "category",
+      "categories": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "default": 4.0
+    },
+    {
+      "name": "trestbps",
+      "type": "float",
+      "min": 94.0,
+      "median": 130.0,
+      "max": 200.0
+    },
+    {
+      "name": "chol",
+      "type": "float",
+      "min": 126.0,
+      "median": 241.0,
+      "max": 564.0
+    },
+    {
+      "name": "fbs",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    {
+      "name": "restecg",
+      "type": "category",
+      "categories": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "default": 0.0
+    },
+    {
+      "name": "thalach",
+      "type": "float",
+      "min": 71.0,
+      "median": 153.0,
+      "max": 202.0
+    },
+    {
+      "name": "exang",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    {
+      "name": "oldpeak",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.8,
+      "max": 6.2
+    },
+    {
+      "name": "slope",
+      "type": "category",
+      "categories": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "default": 1.0
+    },
+    {
+      "name": "ca",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 3.0
+    },
+    {
+      "name": "thal",
+      "type": "category",
+      "categories": [
+        3.0,
+        6.0,
+        7.0
+      ],
+      "default": 3.0
+    }
+  ],
+  "sample_input": {
+    "age": 58.0,
+    "sex": 1.0,
+    "cp": 3.0,
+    "trestbps": 132.0,
+    "chol": 224.0,
+    "fbs": 0.0,
+    "restecg": 2.0,
+    "thalach": 173.0,
+    "exang": 0.0,
+    "oldpeak": 3.2,
+    "slope": 1.0,
+    "ca": 2.0,
+    "thal": 7.0
+  },
+  "sample_prediction": {
+    "probability_disease": 0.7231,
+    "predicted_class": 1,
+    "threshold": 0.54,
+    "actual_class": 1
+  }
+}

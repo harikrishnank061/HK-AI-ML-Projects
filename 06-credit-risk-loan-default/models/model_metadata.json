@@ -1,0 +1,355 @@
+{
+  "project_slug": "06-credit-risk-loan-default",
+  "title": "Credit Risk & Loan Default Prediction",
+  "domain": "Finance / Banking",
+  "task_type": "Cost-Sensitive Binary Classification",
+  "dataset_source": "UCI Machine Learning Repository \u2014 Statlog (German Credit Data)",
+  "dataset_files": [
+    "german.data"
+  ],
+  "rows_raw": 1000,
+  "cols_raw": 21,
+  "rows_clean": 1000,
+  "target_column": "default_risk",
+  "target_description": "0 = Good Credit, 1 = Bad / Default Risk (Cost: 5\u00d7FN + 1\u00d7FP)",
+  "best_model": "SVC (RBF) (Tuned)",
+  "optimal_threshold": 0.17,
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "ROC_AUC": 0.7946428571428571,
+    "PR_AUC": 0.6649026332796739,
+    "Recall_at_CostOpt": 0.9,
+    "Precision_at_CostOpt": 0.40601503759398494,
+    "Business_Cost_Opt": 109,
+    "Business_Cost_Naive_0.5": 154,
+    "CV_ROC_AUC": 0.793154761904762
+  },
+  "model_comparison": [
+    {
+      "Model": "RandomForest",
+      "CV_ROC_AUC": 0.7953,
+      "CV_PR_AUC": 0.6404,
+      "Test_ROC_AUC": 0.8008,
+      "Test_PR_AUC": 0.6461,
+      "Cost_at_0.5": 146,
+      "Min_Cost_Tuned": 95
+    },
+    {
+      "Model": "XGBoost",
+      "CV_ROC_AUC": 0.7932,
+      "CV_PR_AUC": 0.6225,
+      "Test_ROC_AUC": 0.7829,
+      "Test_PR_AUC": 0.6067,
+      "Cost_at_0.5": 123,
+      "Min_Cost_Tuned": 104
+    },
+    {
+      "Model": "LightGBM",
+      "CV_ROC_AUC": 0.7895,
+      "CV_PR_AUC": 0.6096,
+      "Test_ROC_AUC": 0.7732,
+      "Test_PR_AUC": 0.6121,
+      "Cost_at_0.5": 146,
+      "Min_Cost_Tuned": 103
+    },
+    {
+      "Model": "SVC (RBF)",
+      "CV_ROC_AUC": 0.7863,
+      "CV_PR_AUC": 0.6137,
+      "Test_ROC_AUC": 0.8113,
+      "Test_PR_AUC": 0.6687,
+      "Cost_at_0.5": 100,
+      "Min_Cost_Tuned": 98
+    },
+    {
+      "Model": "LogisticRegression",
+      "CV_ROC_AUC": 0.7803,
+      "CV_PR_AUC": 0.6038,
+      "Test_ROC_AUC": 0.8095,
+      "Test_PR_AUC": 0.6431,
+      "Cost_at_0.5": 97,
+      "Min_Cost_Tuned": 94
+    },
+    {
+      "Model": "ExtraTrees",
+      "CV_ROC_AUC": 0.7783,
+      "CV_PR_AUC": 0.6228,
+      "Test_ROC_AUC": 0.7929,
+      "Test_PR_AUC": 0.6345,
+      "Cost_at_0.5": 147,
+      "Min_Cost_Tuned": 98
+    },
+    {
+      "Model": "GradientBoosting",
+      "CV_ROC_AUC": 0.7767,
+      "CV_PR_AUC": 0.5793,
+      "Test_ROC_AUC": 0.7882,
+      "Test_PR_AUC": 0.6089,
+      "Cost_at_0.5": 176,
+      "Min_Cost_Tuned": 102
+    },
+    {
+      "Model": "KNN",
+      "CV_ROC_AUC": 0.7628,
+      "CV_PR_AUC": 0.6032,
+      "Test_ROC_AUC": 0.7532,
+      "Test_PR_AUC": 0.5744,
+      "Cost_at_0.5": 202,
+      "Min_Cost_Tuned": 109
+    },
+    {
+      "Model": "DecisionTree",
+      "CV_ROC_AUC": 0.7177,
+      "CV_PR_AUC": 0.4725,
+      "Test_ROC_AUC": 0.6679,
+      "Test_PR_AUC": 0.4159,
+      "Cost_at_0.5": 157,
+      "Min_Cost_Tuned": 121
+    },
+    {
+      "Model": "GaussianNB",
+      "CV_ROC_AUC": 0.7168,
+      "CV_PR_AUC": 0.4898,
+      "Test_ROC_AUC": 0.7411,
+      "Test_PR_AUC": 0.534,
+      "Cost_at_0.5": 145,
+      "Min_Cost_Tuned": 115
+    }
+  ],
+  "top_features": {
+    "checking_status": 0.0739,
+    "duration_months": 0.0396,
+    "credit_amount": 0.0385,
+    "purpose": 0.0287,
+    "installment_rate": 0.0171,
+    "credit_history": 0.0127,
+    "savings_status": 0.0091,
+    "personal_status": 0.0069,
+    "age": 0.0035,
+    "foreign_worker": 0.0033
+  },
+  "input_features": [
+    {
+      "name": "checking_status",
+      "type": "category",
+      "categories": [
+        "0-200 DM",
+        "<0 DM",
+        ">=200 DM",
+        "no checking"
+      ],
+      "default": "no checking"
+    },
+    {
+      "name": "duration_months",
+      "type": "int",
+      "min": 4.0,
+      "median": 18.0,
+      "max": 72.0
+    },
+    {
+      "name": "credit_history",
+      "type": "category",
+      "categories": [
+        "all paid bank",
+        "critical/other",
+        "delayed past",
+        "existing paid",
+        "no credits/paid"
+      ],
+      "default": "existing paid"
+    },
+    {
+      "name": "purpose",
+      "type": "category",
+      "categories": [
+        "appliances",
+        "business",
+        "education",
+        "furniture",
+        "new car",
+        "other",
+        "radio/tv",
+        "repairs",
+        "retraining",
+        "used car"
+      ],
+      "default": "radio/tv"
+    },
+    {
+      "name": "credit_amount",
+      "type": "int",
+      "min": 250.0,
+      "median": 2319.5,
+      "max": 18424.0
+    },
+    {
+      "name": "savings_status",
+      "type": "category",
+      "categories": [
+        "100-500 DM",
+        "500-1000 DM",
+        "<100 DM",
+        ">=1000 DM",
+        "unknown/none"
+      ],
+      "default": "<100 DM"
+    },
+    {
+      "name": "employment",
+      "type": "category",
+      "categories": [
+        "1-4 yrs",
+        "4-7 yrs",
+        "<1 yr",
+        ">=7 yrs",
+        "unemployed"
+      ],
+      "default": "1-4 yrs"
+    },
+    {
+      "name": "installment_rate",
+      "type": "int",
+      "min": 1.0,
+      "median": 3.0,
+      "max": 4.0
+    },
+    {
+      "name": "personal_status",
+      "type": "category",
+      "categories": [
+        "female div/mar",
+        "male div/sep",
+        "male mar/wid",
+        "male single"
+      ],
+      "default": "male single"
+    },
+    {
+      "name": "other_parties",
+      "type": "category",
+      "categories": [
+        "co-applicant",
+        "guarantor",
+        "none"
+      ],
+      "default": "none"
+    },
+    {
+      "name": "residence_since",
+      "type": "int",
+      "min": 1.0,
+      "median": 3.0,
+      "max": 4.0
+    },
+    {
+      "name": "property_magnitude",
+      "type": "category",
+      "categories": [
+        "car/other",
+        "life ins/savings",
+        "no known prop",
+        "real estate"
+      ],
+      "default": "car/other"
+    },
+    {
+      "name": "age",
+      "type": "int",
+      "min": 19.0,
+      "median": 33.0,
+      "max": 75.0
+    },
+    {
+      "name": "other_payment_plans",
+      "type": "category",
+      "categories": [
+        "bank",
+        "none",
+        "stores"
+      ],
+      "default": "none"
+    },
+    {
+      "name": "housing",
+      "type": "category",
+      "categories": [
+        "for free",
+        "own",
+        "rent"
+      ],
+      "default": "own"
+    },
+    {
+      "name": "existing_credits",
+      "type": "int",
+      "min": 1.0,
+      "median": 1.0,
+      "max": 4.0
+    },
+    {
+      "name": "job",
+      "type": "category",
+      "categories": [
+        "mgmt/self-emp",
+        "skilled",
+        "unskilled non-res",
+        "unskilled res"
+      ],
+      "default": "skilled"
+    },
+    {
+      "name": "num_dependents",
+      "type": "int",
+      "min": 1.0,
+      "median": 1.0,
+      "max": 2.0
+    },
+    {
+      "name": "own_telephone",
+      "type": "category",
+      "categories": [
+        "none",
+        "yes"
+      ],
+      "default": "none"
+    },
+    {
+      "name": "foreign_worker",
+      "type": "category",
+      "categories": [
+        "no",
+        "yes"
+      ],
+      "default": "yes"
+    }
+  ],
+  "sample_input": {
+    "checking_status": "0-200 DM",
+    "duration_months": 18,
+    "credit_history": "existing paid",
+    "purpose": "business",
+    "credit_amount": 1913,
+    "savings_status": ">=1000 DM",
+    "employment": "<1 yr",
+    "installment_rate": 3,
+    "personal_status": "male mar/wid",
+    "other_parties": "none",
+    "residence_since": 3,
+    "property_magnitude": "real estate",
+    "age": 36,
+    "other_payment_plans": "bank",
+    "housing": "own",
+    "existing_credits": 1,
+    "job": "skilled",
+    "num_dependents": 1,
+    "own_telephone": "yes",
+    "foreign_worker": "yes"
+  },
+  "sample_prediction": {
+    "probability_default": 0.1811,
+    "decision": "High Risk / Review",
+    "threshold": 0.17,
+    "actual_class": 0
+  }
+}

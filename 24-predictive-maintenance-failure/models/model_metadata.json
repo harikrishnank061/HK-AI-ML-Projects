@@ -1,0 +1,246 @@
+{
+  "project_slug": "24-predictive-maintenance-failure",
+  "title": "Predictive Maintenance Failure Detection",
+  "domain": "Manufacturing / Industry 4.0 IoT",
+  "task_type": "Rare-Event Binary Detection",
+  "dataset_source": "UCI Machine Learning Repository \u2014 AI4I 2020 Predictive Maintenance",
+  "dataset_files": [
+    "ai4i2020.csv"
+  ],
+  "rows_raw": 10000,
+  "cols_raw": 14,
+  "rows_clean": 10000,
+  "target_column": "Machine failure",
+  "target_description": "0 = Healthy, 1 = Failure (3.39% rare event; TWF/HDF/PWF/OSF/RNF removed)",
+  "predictor_module": "predict.py",
+  "best_model": "XGBoost (Tuned)",
+  "optimal_threshold": 0.33,
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "PR_AUC": 0.9016025475175423,
+    "ROC_AUC": 0.9824625502374863,
+    "F1": 0.8661417322834646,
+    "Precision": 0.9322033898305084,
+    "Recall": 0.8088235294117647,
+    "CV_PR_AUC": 0.8875083709585565
+  },
+  "ablation_study": [
+    {
+      "Model": "RandomForest",
+      "Features": "Raw (6)",
+      "CV_PR_AUC": 0.7508,
+      "Test_PR_AUC": 0.7725,
+      "Test_ROC_AUC": 0.9633
+    },
+    {
+      "Model": "RandomForest",
+      "Features": "Physics (11)",
+      "CV_PR_AUC": 0.8853,
+      "Test_PR_AUC": 0.8621,
+      "Test_ROC_AUC": 0.9711
+    },
+    {
+      "Model": "XGBoost",
+      "Features": "Raw (6)",
+      "CV_PR_AUC": 0.7525,
+      "Test_PR_AUC": 0.8083,
+      "Test_ROC_AUC": 0.9686
+    },
+    {
+      "Model": "XGBoost",
+      "Features": "Physics (11)",
+      "CV_PR_AUC": 0.8667,
+      "Test_PR_AUC": 0.8825,
+      "Test_ROC_AUC": 0.9857
+    }
+  ],
+  "model_comparison": [
+    {
+      "Model": "RandomForest",
+      "CV_PR_AUC": 0.8853,
+      "CV_ROC_AUC": 0.9762,
+      "Test_PR_AUC": 0.8621,
+      "Test_ROC_AUC": 0.9711,
+      "Test_F1": 0.8136,
+      "Test_Recall": 0.7059
+    },
+    {
+      "Model": "SMOTE + XGBoost",
+      "CV_PR_AUC": 0.8842,
+      "CV_ROC_AUC": 0.977,
+      "Test_PR_AUC": 0.8732,
+      "Test_ROC_AUC": 0.982,
+      "Test_F1": 0.6667,
+      "Test_Recall": 0.8382
+    },
+    {
+      "Model": "LightGBM",
+      "CV_PR_AUC": 0.8742,
+      "CV_ROC_AUC": 0.9789,
+      "Test_PR_AUC": 0.8961,
+      "Test_ROC_AUC": 0.9844,
+      "Test_F1": 0.8507,
+      "Test_Recall": 0.8382
+    },
+    {
+      "Model": "XGBoost",
+      "CV_PR_AUC": 0.8692,
+      "CV_ROC_AUC": 0.98,
+      "Test_PR_AUC": 0.8934,
+      "Test_ROC_AUC": 0.9838,
+      "Test_F1": 0.8321,
+      "Test_Recall": 0.8382
+    },
+    {
+      "Model": "GradientBoosting",
+      "CV_PR_AUC": 0.8674,
+      "CV_ROC_AUC": 0.9819,
+      "Test_PR_AUC": 0.8374,
+      "Test_ROC_AUC": 0.9764,
+      "Test_F1": 0.873,
+      "Test_Recall": 0.8088
+    },
+    {
+      "Model": "ExtraTrees",
+      "CV_PR_AUC": 0.8202,
+      "CV_ROC_AUC": 0.9673,
+      "Test_PR_AUC": 0.812,
+      "Test_ROC_AUC": 0.9714,
+      "Test_F1": 0.6476,
+      "Test_Recall": 0.5
+    },
+    {
+      "Model": "SVC (RBF)",
+      "CV_PR_AUC": 0.6588,
+      "CV_ROC_AUC": 0.9539,
+      "Test_PR_AUC": 0.6522,
+      "Test_ROC_AUC": 0.9695,
+      "Test_F1": 0.481,
+      "Test_Recall": 0.8382
+    },
+    {
+      "Model": "GaussianNB",
+      "CV_PR_AUC": 0.5342,
+      "CV_ROC_AUC": 0.9053,
+      "Test_PR_AUC": 0.4742,
+      "Test_ROC_AUC": 0.9252,
+      "Test_F1": 0.4278,
+      "Test_Recall": 0.5882
+    },
+    {
+      "Model": "LogisticRegression",
+      "CV_PR_AUC": 0.4395,
+      "CV_ROC_AUC": 0.9239,
+      "Test_PR_AUC": 0.4141,
+      "Test_ROC_AUC": 0.9377,
+      "Test_F1": 0.3,
+      "Test_Recall": 0.8824
+    }
+  ],
+  "engineered_features": [
+    "power_W = Torque * RPM * (2\u03c0/60)",
+    "temp_delta_K = Process - Air",
+    "overstrain = Torque * Tool_wear",
+    "torque_rpm_ratio = Torque / (RPM + 1)",
+    "power_x_wear = power_W * Tool_wear / 1000"
+  ],
+  "top_features": {
+    "temp_delta_K": 0.3829,
+    "Rotational speed [rpm]": 0.3555,
+    "power_W": 0.1515,
+    "overstrain": 0.0905,
+    "Type": 0.0727,
+    "Tool wear [min]": 0.0571,
+    "torque_rpm_ratio": 0.0202,
+    "Torque [Nm]": 0.0081,
+    "power_x_wear": 0.0042,
+    "Air temperature [K]": 0.002
+  },
+  "input_features": [
+    {
+      "name": "Type",
+      "type": "category",
+      "categories": [
+        "H",
+        "L",
+        "M"
+      ],
+      "default": "L"
+    },
+    {
+      "name": "Air temperature [K]",
+      "type": "float",
+      "min": 295.3,
+      "median": 300.1,
+      "max": 304.5
+    },
+    {
+      "name": "Process temperature [K]",
+      "type": "float",
+      "min": 305.7,
+      "median": 310.1,
+      "max": 313.8
+    },
+    {
+      "name": "Rotational speed [rpm]",
+      "type": "float",
+      "min": 1168.0,
+      "median": 1503.0,
+      "max": 2886.0
+    },
+    {
+      "name": "Torque [Nm]",
+      "type": "float",
+      "min": 3.8,
+      "median": 40.1,
+      "max": 76.6
+    },
+    {
+      "name": "Tool wear [min]",
+      "type": "float",
+      "min": 0.0,
+      "median": 108.0,
+      "max": 253.0
+    }
+  ],
+  "model_columns": [
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "power_W",
+    "temp_delta_K",
+    "overstrain",
+    "torque_rpm_ratio",
+    "power_x_wear"
+  ],
+  "sample_input": {
+    "Type": "L",
+    "Air temperature [K]": 300.5,
+    "Process temperature [K]": 309.8,
+    "Rotational speed [rpm]": 1345,
+    "Torque [Nm]": 62.7,
+    "Tool wear [min]": 153,
+    "power_W": 8831.174028873587,
+    "temp_delta_K": 9.300000000000011,
+    "overstrain": 9593.1,
+    "torque_rpm_ratio": 0.04658246656760773,
+    "power_x_wear": 1351.1696264176587
+  },
+  "sample_raw_input": {
+    "Type": "L",
+    "Air temperature [K]": 300.5,
+    "Process temperature [K]": 309.8,
+    "Rotational speed [rpm]": 1345,
+    "Torque [Nm]": 62.7,
+    "Tool wear [min]": 153
+  },
+  "sample_prediction": {
+    "probability_failure": 0.0079,
+    "predicted_class": 0,
+    "threshold": 0.33,
+    "actual_class": 0
+  }
+}

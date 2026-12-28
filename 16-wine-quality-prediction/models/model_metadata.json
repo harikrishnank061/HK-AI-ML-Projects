@@ -1,0 +1,236 @@
+{
+  "project_slug": "16-wine-quality-prediction",
+  "title": "Wine Quality Prediction (Red & White)",
+  "domain": "Food Science / Enology",
+  "task_type": "Multiclass Classification (3 tiers)",
+  "dataset_source": "UCI Machine Learning Repository \u2014 Wine Quality (Red + White)",
+  "dataset_files": [
+    "winequality-red.csv",
+    "winequality-white.csv"
+  ],
+  "rows_raw": 6497,
+  "cols_raw": 13,
+  "rows_clean": 5320,
+  "target_column": "quality_tier",
+  "target_description": "0=Low (<=4), 1=Standard (5-6), 2=Premium (>=7)",
+  "class_names": [
+    "Low (<=4)",
+    "Standard (5-6)",
+    "Premium (>=7)"
+  ],
+  "best_model": "LightGBM (Tuned)",
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "Accuracy": 0.7443609022556391,
+    "Macro_F1": 0.5508124908423453,
+    "Weighted_F1": 0.7519622629733732,
+    "ROC_AUC_OvR": 0.807490776560011,
+    "CV_ROC_OvR": 0.8209687576713407
+  },
+  "model_comparison": [
+    {
+      "Model": "RandomForest",
+      "CV_Macro_F1": 0.4813,
+      "CV_ROC_OvR": 0.8363,
+      "Test_Acc": 0.7979,
+      "Test_Macro_F1": 0.477,
+      "Test_Weighted_F1": 0.7708,
+      "Test_ROC_OvR": 0.816
+    },
+    {
+      "Model": "ExtraTrees",
+      "CV_Macro_F1": 0.5196,
+      "CV_ROC_OvR": 0.8304,
+      "Test_Acc": 0.7829,
+      "Test_Macro_F1": 0.4946,
+      "Test_Weighted_F1": 0.7682,
+      "Test_ROC_OvR": 0.8148
+    },
+    {
+      "Model": "GradientBoosting",
+      "CV_Macro_F1": 0.5082,
+      "CV_ROC_OvR": 0.8225,
+      "Test_Acc": 0.7791,
+      "Test_Macro_F1": 0.5034,
+      "Test_Weighted_F1": 0.7535,
+      "Test_ROC_OvR": 0.7929
+    },
+    {
+      "Model": "XGBoost",
+      "CV_Macro_F1": 0.4949,
+      "CV_ROC_OvR": 0.8215,
+      "Test_Acc": 0.7923,
+      "Test_Macro_F1": 0.494,
+      "Test_Weighted_F1": 0.7645,
+      "Test_ROC_OvR": 0.8103
+    },
+    {
+      "Model": "LightGBM",
+      "CV_Macro_F1": 0.565,
+      "CV_ROC_OvR": 0.8181,
+      "Test_Acc": 0.7481,
+      "Test_Macro_F1": 0.5754,
+      "Test_Weighted_F1": 0.7571,
+      "Test_ROC_OvR": 0.8109
+    },
+    {
+      "Model": "SVC (RBF)",
+      "CV_Macro_F1": 0.5178,
+      "CV_ROC_OvR": 0.8162,
+      "Test_Acc": 0.61,
+      "Test_Macro_F1": 0.4916,
+      "Test_Weighted_F1": 0.649,
+      "Test_ROC_OvR": 0.7961
+    },
+    {
+      "Model": "KNN",
+      "CV_Macro_F1": 0.4721,
+      "CV_ROC_OvR": 0.7933,
+      "Test_Acc": 0.7876,
+      "Test_Macro_F1": 0.4712,
+      "Test_Weighted_F1": 0.7586,
+      "Test_ROC_OvR": 0.764
+    },
+    {
+      "Model": "LogisticRegression",
+      "CV_Macro_F1": 0.4584,
+      "CV_ROC_OvR": 0.7756,
+      "Test_Acc": 0.5404,
+      "Test_Macro_F1": 0.4546,
+      "Test_Weighted_F1": 0.5848,
+      "Test_ROC_OvR": 0.7915
+    },
+    {
+      "Model": "GaussianNB",
+      "CV_Macro_F1": 0.4738,
+      "CV_ROC_OvR": 0.7214,
+      "Test_Acc": 0.6466,
+      "Test_Macro_F1": 0.486,
+      "Test_Weighted_F1": 0.6712,
+      "Test_ROC_OvR": 0.7092
+    }
+  ],
+  "top_features": {
+    "alcohol": 0.0827,
+    "free sulfur dioxide": 0.0641,
+    "volatile acidity": 0.0404,
+    "total sulfur dioxide": 0.0325,
+    "sulphates": 0.0285,
+    "chlorides": 0.021,
+    "pH": 0.0163,
+    "residual sugar": 0.0163,
+    "density": 0.0161,
+    "citric acid": 0.016
+  },
+  "input_features": [
+    {
+      "name": "fixed acidity",
+      "type": "float",
+      "min": 3.8,
+      "median": 7.0,
+      "max": 15.9
+    },
+    {
+      "name": "volatile acidity",
+      "type": "float",
+      "min": 0.08,
+      "median": 0.3,
+      "max": 1.58
+    },
+    {
+      "name": "citric acid",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.31,
+      "max": 1.66
+    },
+    {
+      "name": "residual sugar",
+      "type": "float",
+      "min": 0.6,
+      "median": 2.7,
+      "max": 65.8
+    },
+    {
+      "name": "chlorides",
+      "type": "float",
+      "min": 0.009,
+      "median": 0.047,
+      "max": 0.611
+    },
+    {
+      "name": "free sulfur dioxide",
+      "type": "float",
+      "min": 1.0,
+      "median": 28.0,
+      "max": 289.0
+    },
+    {
+      "name": "total sulfur dioxide",
+      "type": "float",
+      "min": 6.0,
+      "median": 116.0,
+      "max": 440.0
+    },
+    {
+      "name": "density",
+      "type": "float",
+      "min": 0.98711,
+      "median": 0.99465,
+      "max": 1.03898
+    },
+    {
+      "name": "pH",
+      "type": "float",
+      "min": 2.72,
+      "median": 3.21,
+      "max": 4.01
+    },
+    {
+      "name": "sulphates",
+      "type": "float",
+      "min": 0.22,
+      "median": 0.51,
+      "max": 2.0
+    },
+    {
+      "name": "alcohol",
+      "type": "float",
+      "min": 8.0,
+      "median": 10.4,
+      "max": 14.9
+    },
+    {
+      "name": "wine_type",
+      "type": "category",
+      "categories": [
+        "red",
+        "white"
+      ],
+      "default": "white"
+    }
+  ],
+  "sample_input": {
+    "fixed acidity": 7.1,
+    "volatile acidity": 0.25,
+    "citric acid": 0.39,
+    "residual sugar": 2.1,
+    "chlorides": 0.036,
+    "free sulfur dioxide": 30.0,
+    "total sulfur dioxide": 124.0,
+    "density": 0.9908,
+    "pH": 3.28,
+    "sulphates": 0.43,
+    "alcohol": 12.2,
+    "wine_type": "white"
+  },
+  "sample_prediction": {
+    "predicted_tier": "Premium (>=7)",
+    "probabilities": {
+      "Low (<=4)": 0.001,
+      "Standard (5-6)": 0.4081,
+      "Premium (>=7)": 0.591
+    },
+    "actual_tier": "Premium (>=7)"
+  }
+}

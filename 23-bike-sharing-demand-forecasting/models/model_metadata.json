@@ -1,0 +1,275 @@
+{
+  "project_slug": "23-bike-sharing-demand-forecasting",
+  "title": "Bike Sharing Demand Forecasting",
+  "domain": "Transportation / Urban Mobility",
+  "task_type": "Chronological Time-Series Regression",
+  "dataset_source": "UCI Machine Learning Repository \u2014 Bike Sharing Dataset (hour.csv)",
+  "dataset_files": [
+    "hour.csv",
+    "day.csv"
+  ],
+  "rows_raw": 17379,
+  "cols_raw": 17,
+  "rows_clean": 17379,
+  "target_column": "cnt",
+  "target_description": "Hourly total bike rentals (casual & registered dropped)",
+  "predictor_module": "predict.py",
+  "best_model": "HistGradientBoost",
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "RMSE": 64.82042446649773,
+    "MAE": 42.55348229389662,
+    "R2": 0.9135696316509875
+  },
+  "ablation_study": [
+    {
+      "Model": "Ridge",
+      "Features": "Raw (12)",
+      "TSCV_RMSE": 146.406,
+      "Test_RMSE": 182.85,
+      "Test_R2": 0.312
+    },
+    {
+      "Model": "Ridge",
+      "Features": "Engineered (20)",
+      "TSCV_RMSE": 114.089,
+      "Test_RMSE": 127.056,
+      "Test_R2": 0.668
+    },
+    {
+      "Model": "RandomForest",
+      "Features": "Raw (12)",
+      "TSCV_RMSE": 79.818,
+      "Test_RMSE": 73.346,
+      "Test_R2": 0.889
+    },
+    {
+      "Model": "RandomForest",
+      "Features": "Engineered (20)",
+      "TSCV_RMSE": 79.557,
+      "Test_RMSE": 77.645,
+      "Test_R2": 0.876
+    }
+  ],
+  "model_comparison": [
+    {
+      "Model": "HistGradientBoost",
+      "TSCV_RMSE": 75.816,
+      "TSCV_R2": 0.755,
+      "Test_RMSE": 64.82,
+      "Test_MAE": 42.553,
+      "Test_R2": 0.914
+    },
+    {
+      "Model": "XGBoost",
+      "TSCV_RMSE": 73.442,
+      "TSCV_R2": 0.771,
+      "Test_RMSE": 67.333,
+      "Test_MAE": 44.644,
+      "Test_R2": 0.907
+    },
+    {
+      "Model": "LightGBM",
+      "TSCV_RMSE": 70.362,
+      "TSCV_R2": 0.797,
+      "Test_RMSE": 67.745,
+      "Test_MAE": 41.844,
+      "Test_R2": 0.906
+    },
+    {
+      "Model": "Log-Target LightGBM",
+      "TSCV_RMSE": 71.827,
+      "TSCV_R2": 0.775,
+      "Test_RMSE": 69.376,
+      "Test_MAE": 44.592,
+      "Test_R2": 0.901
+    },
+    {
+      "Model": "ExtraTrees",
+      "TSCV_RMSE": 76.114,
+      "TSCV_R2": 0.76,
+      "Test_RMSE": 72.099,
+      "Test_MAE": 46.559,
+      "Test_R2": 0.893
+    },
+    {
+      "Model": "RandomForest",
+      "TSCV_RMSE": 79.51,
+      "TSCV_R2": 0.742,
+      "Test_RMSE": 77.221,
+      "Test_MAE": 51.158,
+      "Test_R2": 0.877
+    },
+    {
+      "Model": "Ridge",
+      "TSCV_RMSE": 114.089,
+      "TSCV_R2": 0.512,
+      "Test_RMSE": 127.056,
+      "Test_MAE": 94.742,
+      "Test_R2": 0.668
+    }
+  ],
+  "engineered_features": [
+    "hr_sin / hr_cos",
+    "mnth_sin / mnth_cos",
+    "wd_sin / wd_cos",
+    "is_rush_hour = (workingday==1) & hr in [7,8,9,17,18,19]",
+    "temp_hum_comfort = temp * (1 - hum)"
+  ],
+  "input_features": [
+    {
+      "name": "season",
+      "type": "category",
+      "categories": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "default": 3
+    },
+    {
+      "name": "yr",
+      "type": "float",
+      "min": 0.0,
+      "median": 1.0,
+      "max": 1.0
+    },
+    {
+      "name": "mnth",
+      "type": "float",
+      "min": 1.0,
+      "median": 7.0,
+      "max": 12.0
+    },
+    {
+      "name": "hr",
+      "type": "float",
+      "min": 0.0,
+      "median": 12.0,
+      "max": 23.0
+    },
+    {
+      "name": "holiday",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    {
+      "name": "weekday",
+      "type": "float",
+      "min": 0.0,
+      "median": 3.0,
+      "max": 6.0
+    },
+    {
+      "name": "workingday",
+      "type": "float",
+      "min": 0.0,
+      "median": 1.0,
+      "max": 1.0
+    },
+    {
+      "name": "weathersit",
+      "type": "category",
+      "categories": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "default": 1
+    },
+    {
+      "name": "temp",
+      "type": "float",
+      "min": 0.02,
+      "median": 0.5,
+      "max": 1.0
+    },
+    {
+      "name": "atemp",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.4848,
+      "max": 1.0
+    },
+    {
+      "name": "hum",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.63,
+      "max": 1.0
+    },
+    {
+      "name": "windspeed",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.194,
+      "max": 0.8507
+    }
+  ],
+  "model_columns": [
+    "season",
+    "yr",
+    "mnth",
+    "hr",
+    "holiday",
+    "weekday",
+    "workingday",
+    "weathersit",
+    "temp",
+    "atemp",
+    "hum",
+    "windspeed",
+    "hr_sin",
+    "hr_cos",
+    "mnth_sin",
+    "mnth_cos",
+    "wd_sin",
+    "wd_cos",
+    "is_rush_hour",
+    "temp_hum_comfort"
+  ],
+  "sample_input": {
+    "season": 3.0,
+    "yr": 1.0,
+    "mnth": 8.0,
+    "hr": 12.0,
+    "holiday": 0.0,
+    "weekday": 2.0,
+    "workingday": 1.0,
+    "weathersit": 2.0,
+    "temp": 0.8,
+    "atemp": 0.7576,
+    "hum": 0.55,
+    "windspeed": 0.1343,
+    "hr_sin": 1.2246467991473532e-16,
+    "hr_cos": -1.0,
+    "mnth_sin": -0.8660254037844385,
+    "mnth_cos": -0.5000000000000004,
+    "wd_sin": 0.9749279121818236,
+    "wd_cos": -0.22252093395631434,
+    "is_rush_hour": 0.0,
+    "temp_hum_comfort": 0.36
+  },
+  "sample_raw_input": {
+    "season": 3,
+    "yr": 1,
+    "mnth": 8,
+    "hr": 12,
+    "holiday": 0,
+    "weekday": 2,
+    "workingday": 1,
+    "weathersit": 2,
+    "temp": 0.8,
+    "atemp": 0.7576,
+    "hum": 0.55,
+    "windspeed": 0.1343
+  },
+  "sample_prediction": {
+    "predicted_rentals": 276.9,
+    "actual_rentals": 283
+  }
+}

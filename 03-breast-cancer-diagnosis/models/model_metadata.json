@@ -1,0 +1,401 @@
+{
+  "project_slug": "03-breast-cancer-diagnosis",
+  "title": "Breast Cancer Diagnosis",
+  "domain": "Healthcare / Oncology",
+  "task_type": "Binary Classification",
+  "dataset_source": "UCI Machine Learning Repository \u2014 Breast Cancer Wisconsin (Diagnostic)",
+  "dataset_files": [
+    "wdbc.data"
+  ],
+  "rows_raw": 569,
+  "cols_raw": 32,
+  "rows_clean": 569,
+  "target_column": "target",
+  "target_description": "0 = Benign, 1 = Malignant",
+  "best_model": "LogisticRegression (Tuned)",
+  "optimal_threshold": 0.35,
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "Accuracy": 0.9736842105263158,
+    "Precision": 0.975609756097561,
+    "Recall": 0.9523809523809523,
+    "F1": 0.963855421686747,
+    "ROC_AUC": 0.996031746031746,
+    "PR_AUC": 0.994273631904294,
+    "CV_ROC_AUC": 0.9957688338493291
+  },
+  "model_comparison": [
+    {
+      "Model": "LogisticRegression",
+      "CV_ROC_AUC": 0.9958,
+      "CV_F1": 0.964,
+      "CV_Recall": 0.9529,
+      "Test_Acc": 0.9649,
+      "Test_Prec": 0.975,
+      "Test_Recall": 0.9286,
+      "Test_F1": 0.9512,
+      "Test_ROC_AUC": 0.996
+    },
+    {
+      "Model": "SVC (RBF)",
+      "CV_ROC_AUC": 0.9955,
+      "CV_F1": 0.9608,
+      "CV_Recall": 0.9471,
+      "Test_Acc": 0.9825,
+      "Test_Prec": 1.0,
+      "Test_Recall": 0.9524,
+      "Test_F1": 0.9756,
+      "Test_ROC_AUC": 0.9947
+    },
+    {
+      "Model": "LightGBM",
+      "CV_ROC_AUC": 0.9945,
+      "CV_F1": 0.9579,
+      "CV_Recall": 0.9471,
+      "Test_Acc": 0.9649,
+      "Test_Prec": 1.0,
+      "Test_Recall": 0.9048,
+      "Test_F1": 0.95,
+      "Test_ROC_AUC": 0.9954
+    },
+    {
+      "Model": "MLPClassifier",
+      "CV_ROC_AUC": 0.9944,
+      "CV_F1": 0.9587,
+      "CV_Recall": 0.9588,
+      "Test_Acc": 0.9649,
+      "Test_Prec": 1.0,
+      "Test_Recall": 0.9048,
+      "Test_F1": 0.95,
+      "Test_ROC_AUC": 0.9921
+    },
+    {
+      "Model": "XGBoost",
+      "CV_ROC_AUC": 0.9932,
+      "CV_F1": 0.9614,
+      "CV_Recall": 0.9529,
+      "Test_Acc": 0.9649,
+      "Test_Prec": 1.0,
+      "Test_Recall": 0.9048,
+      "Test_F1": 0.95,
+      "Test_ROC_AUC": 0.9947
+    },
+    {
+      "Model": "ExtraTrees",
+      "CV_ROC_AUC": 0.9917,
+      "CV_F1": 0.9578,
+      "CV_Recall": 0.9412,
+      "Test_Acc": 0.9825,
+      "Test_Prec": 1.0,
+      "Test_Recall": 0.9524,
+      "Test_F1": 0.9756,
+      "Test_ROC_AUC": 0.9987
+    },
+    {
+      "Model": "GradientBoosting",
+      "CV_ROC_AUC": 0.99,
+      "CV_F1": 0.9523,
+      "CV_Recall": 0.9412,
+      "Test_Acc": 0.9649,
+      "Test_Prec": 1.0,
+      "Test_Recall": 0.9048,
+      "Test_F1": 0.95,
+      "Test_ROC_AUC": 0.9944
+    },
+    {
+      "Model": "RandomForest",
+      "CV_ROC_AUC": 0.9883,
+      "CV_F1": 0.9461,
+      "CV_Recall": 0.9353,
+      "Test_Acc": 0.9737,
+      "Test_Prec": 1.0,
+      "Test_Recall": 0.9286,
+      "Test_F1": 0.963,
+      "Test_ROC_AUC": 0.9944
+    },
+    {
+      "Model": "KNN",
+      "CV_ROC_AUC": 0.9875,
+      "CV_F1": 0.9605,
+      "CV_Recall": 0.9353,
+      "Test_Acc": 0.9561,
+      "Test_Prec": 0.9744,
+      "Test_Recall": 0.9048,
+      "Test_F1": 0.9383,
+      "Test_ROC_AUC": 0.9835
+    },
+    {
+      "Model": "GaussianNB",
+      "CV_ROC_AUC": 0.987,
+      "CV_F1": 0.917,
+      "CV_Recall": 0.9118,
+      "Test_Acc": 0.9211,
+      "Test_Prec": 0.9231,
+      "Test_Recall": 0.8571,
+      "Test_F1": 0.8889,
+      "Test_ROC_AUC": 0.9891
+    }
+  ],
+  "top_features": {
+    "symmetry_worst": 0.0102,
+    "texture_worst": 0.00971,
+    "concavity_worst": 0.00796,
+    "concave_points_mean": 0.00324,
+    "concave_points_worst": 0.0032,
+    "concavity_mean": 0.00294,
+    "radius_worst": 0.0023,
+    "area_worst": 0.00181,
+    "perimeter_worst": 0.00164,
+    "texture_se": 0.0014
+  },
+  "input_features": [
+    {
+      "name": "radius_mean",
+      "type": "float",
+      "min": 6.981,
+      "median": 13.37,
+      "max": 28.11
+    },
+    {
+      "name": "texture_mean",
+      "type": "float",
+      "min": 9.71,
+      "median": 18.84,
+      "max": 39.28
+    },
+    {
+      "name": "perimeter_mean",
+      "type": "float",
+      "min": 43.79,
+      "median": 86.24,
+      "max": 188.5
+    },
+    {
+      "name": "area_mean",
+      "type": "float",
+      "min": 143.5,
+      "median": 551.1,
+      "max": 2501.0
+    },
+    {
+      "name": "smoothness_mean",
+      "type": "float",
+      "min": 0.05263,
+      "median": 0.09587,
+      "max": 0.1634
+    },
+    {
+      "name": "compactness_mean",
+      "type": "float",
+      "min": 0.01938,
+      "median": 0.09263,
+      "max": 0.3454
+    },
+    {
+      "name": "concavity_mean",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.06154,
+      "max": 0.4268
+    },
+    {
+      "name": "concave_points_mean",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0335,
+      "max": 0.2012
+    },
+    {
+      "name": "symmetry_mean",
+      "type": "float",
+      "min": 0.106,
+      "median": 0.1792,
+      "max": 0.304
+    },
+    {
+      "name": "fractal_dimension_mean",
+      "type": "float",
+      "min": 0.04996,
+      "median": 0.06154,
+      "max": 0.09744
+    },
+    {
+      "name": "radius_se",
+      "type": "float",
+      "min": 0.1115,
+      "median": 0.3242,
+      "max": 2.873
+    },
+    {
+      "name": "texture_se",
+      "type": "float",
+      "min": 0.3602,
+      "median": 1.108,
+      "max": 4.885
+    },
+    {
+      "name": "perimeter_se",
+      "type": "float",
+      "min": 0.757,
+      "median": 2.287,
+      "max": 21.98
+    },
+    {
+      "name": "area_se",
+      "type": "float",
+      "min": 6.802,
+      "median": 24.53,
+      "max": 542.2
+    },
+    {
+      "name": "smoothness_se",
+      "type": "float",
+      "min": 0.001713,
+      "median": 0.00638,
+      "max": 0.03113
+    },
+    {
+      "name": "compactness_se",
+      "type": "float",
+      "min": 0.002252,
+      "median": 0.02045,
+      "max": 0.1354
+    },
+    {
+      "name": "concavity_se",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.02589,
+      "max": 0.396
+    },
+    {
+      "name": "concave_points_se",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.01093,
+      "max": 0.05279
+    },
+    {
+      "name": "symmetry_se",
+      "type": "float",
+      "min": 0.007882,
+      "median": 0.01873,
+      "max": 0.07895
+    },
+    {
+      "name": "fractal_dimension_se",
+      "type": "float",
+      "min": 0.0008948,
+      "median": 0.003187,
+      "max": 0.02984
+    },
+    {
+      "name": "radius_worst",
+      "type": "float",
+      "min": 7.93,
+      "median": 14.97,
+      "max": 36.04
+    },
+    {
+      "name": "texture_worst",
+      "type": "float",
+      "min": 12.02,
+      "median": 25.41,
+      "max": 49.54
+    },
+    {
+      "name": "perimeter_worst",
+      "type": "float",
+      "min": 50.41,
+      "median": 97.66,
+      "max": 251.2
+    },
+    {
+      "name": "area_worst",
+      "type": "float",
+      "min": 185.2,
+      "median": 686.5,
+      "max": 4254.0
+    },
+    {
+      "name": "smoothness_worst",
+      "type": "float",
+      "min": 0.07117,
+      "median": 0.1313,
+      "max": 0.2226
+    },
+    {
+      "name": "compactness_worst",
+      "type": "float",
+      "min": 0.02729,
+      "median": 0.2119,
+      "max": 1.058
+    },
+    {
+      "name": "concavity_worst",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.2267,
+      "max": 1.252
+    },
+    {
+      "name": "concave_points_worst",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.09993,
+      "max": 0.291
+    },
+    {
+      "name": "symmetry_worst",
+      "type": "float",
+      "min": 0.1565,
+      "median": 0.2822,
+      "max": 0.6638
+    },
+    {
+      "name": "fractal_dimension_worst",
+      "type": "float",
+      "min": 0.05504,
+      "median": 0.08004,
+      "max": 0.2075
+    }
+  ],
+  "sample_input": {
+    "radius_mean": 11.41,
+    "texture_mean": 10.82,
+    "perimeter_mean": 73.34,
+    "area_mean": 403.3,
+    "smoothness_mean": 0.09373,
+    "compactness_mean": 0.06685,
+    "concavity_mean": 0.03512,
+    "concave_points_mean": 0.02623,
+    "symmetry_mean": 0.1667,
+    "fractal_dimension_mean": 0.06113,
+    "radius_se": 0.1408,
+    "texture_se": 0.4607,
+    "perimeter_se": 1.103,
+    "area_se": 10.5,
+    "smoothness_se": 0.00604,
+    "compactness_se": 0.01529,
+    "concavity_se": 0.01514,
+    "concave_points_se": 0.00646,
+    "symmetry_se": 0.01344,
+    "fractal_dimension_se": 0.00221,
+    "radius_worst": 12.82,
+    "texture_worst": 15.97,
+    "perimeter_worst": 83.74,
+    "area_worst": 510.5,
+    "smoothness_worst": 0.1548,
+    "compactness_worst": 0.239,
+    "concavity_worst": 0.2102,
+    "concave_points_worst": 0.08958,
+    "symmetry_worst": 0.3016,
+    "fractal_dimension_worst": 0.08523
+  },
+  "sample_prediction": {
+    "probability_malignant": 0.0004,
+    "predicted_class": 0,
+    "threshold": 0.35,
+    "actual_class": 0
+  }
+}

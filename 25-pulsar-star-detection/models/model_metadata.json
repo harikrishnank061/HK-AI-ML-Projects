@@ -1,0 +1,306 @@
+{
+  "project_slug": "25-pulsar-star-detection",
+  "title": "Pulsar Star Detection (HTRU2)",
+  "domain": "Astrophysics / Radio Astronomy",
+  "task_type": "Imbalanced Binary Detection",
+  "dataset_source": "UCI Machine Learning Repository \u2014 HTRU2 Pulsar Survey",
+  "dataset_files": [
+    "HTRU_2.csv"
+  ],
+  "rows_raw": 17898,
+  "cols_raw": 9,
+  "rows_clean": 17898,
+  "target_column": "is_pulsar",
+  "target_description": "0 = RFI / Noise, 1 = Real Pulsar Star (9.16% positive)",
+  "predictor_module": "predict.py",
+  "best_model": "XGBoost (Tuned)",
+  "optimal_threshold": 0.44,
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "Accuracy": 0.9812849162011174,
+    "Precision": 0.9116719242902208,
+    "Recall": 0.8810975609756098,
+    "F1": 0.896124031007752,
+    "PR_AUC": 0.9329443637584732,
+    "ROC_AUC": 0.9783932214322144,
+    "CV_PR_AUC": 0.9326196803255197
+  },
+  "ablation_study": [
+    {
+      "Model": "RandomForest",
+      "Features": "Raw (8)",
+      "CV_PR_AUC": 0.927,
+      "Test_PR_AUC": 0.9262,
+      "Test_ROC_AUC": 0.9721
+    },
+    {
+      "Model": "RandomForest",
+      "Features": "Engineered (14)",
+      "CV_PR_AUC": 0.9229,
+      "Test_PR_AUC": 0.9353,
+      "Test_ROC_AUC": 0.9781
+    },
+    {
+      "Model": "XGBoost",
+      "Features": "Raw (8)",
+      "CV_PR_AUC": 0.9322,
+      "Test_PR_AUC": 0.9309,
+      "Test_ROC_AUC": 0.9768
+    },
+    {
+      "Model": "XGBoost",
+      "Features": "Engineered (14)",
+      "CV_PR_AUC": 0.9311,
+      "Test_PR_AUC": 0.9338,
+      "Test_ROC_AUC": 0.978
+    }
+  ],
+  "model_comparison": [
+    {
+      "Model": "MLPClassifier",
+      "CV_PR_AUC": 0.9326,
+      "CV_ROC_AUC": 0.9821,
+      "CV_F1": 0.8831,
+      "Test_Acc": 0.9782,
+      "Test_Prec": 0.9167,
+      "Test_Recall": 0.8384,
+      "Test_F1": 0.8758,
+      "Test_PR_AUC": 0.9322,
+      "Test_ROC_AUC": 0.9766
+    },
+    {
+      "Model": "XGBoost",
+      "CV_PR_AUC": 0.9325,
+      "CV_ROC_AUC": 0.9799,
+      "CV_F1": 0.8897,
+      "Test_Acc": 0.981,
+      "Test_Prec": 0.9194,
+      "Test_Recall": 0.8689,
+      "Test_F1": 0.8934,
+      "Test_PR_AUC": 0.9334,
+      "Test_ROC_AUC": 0.9784
+    },
+    {
+      "Model": "LightGBM",
+      "CV_PR_AUC": 0.9274,
+      "CV_ROC_AUC": 0.9793,
+      "CV_F1": 0.8897,
+      "Test_Acc": 0.9816,
+      "Test_Prec": 0.9281,
+      "Test_Recall": 0.8659,
+      "Test_F1": 0.8959,
+      "Test_PR_AUC": 0.9327,
+      "Test_ROC_AUC": 0.9763
+    },
+    {
+      "Model": "ExtraTrees",
+      "CV_PR_AUC": 0.9266,
+      "CV_ROC_AUC": 0.9772,
+      "CV_F1": 0.8782,
+      "Test_Acc": 0.9813,
+      "Test_Prec": 0.9454,
+      "Test_Recall": 0.8445,
+      "Test_F1": 0.8921,
+      "Test_PR_AUC": 0.9299,
+      "Test_ROC_AUC": 0.9713
+    },
+    {
+      "Model": "Calibrated LinearSVC",
+      "CV_PR_AUC": 0.9249,
+      "CV_ROC_AUC": 0.9783,
+      "CV_F1": 0.8781,
+      "Test_Acc": 0.9799,
+      "Test_Prec": 0.9476,
+      "Test_Recall": 0.8262,
+      "Test_F1": 0.8827,
+      "Test_PR_AUC": 0.9339,
+      "Test_ROC_AUC": 0.9746
+    },
+    {
+      "Model": "LogisticRegression",
+      "CV_PR_AUC": 0.9244,
+      "CV_ROC_AUC": 0.9776,
+      "CV_F1": 0.8795,
+      "Test_Acc": 0.981,
+      "Test_Prec": 0.9483,
+      "Test_Recall": 0.8384,
+      "Test_F1": 0.89,
+      "Test_PR_AUC": 0.9333,
+      "Test_ROC_AUC": 0.9735
+    },
+    {
+      "Model": "RandomForest",
+      "CV_PR_AUC": 0.9244,
+      "CV_ROC_AUC": 0.9744,
+      "CV_F1": 0.8855,
+      "Test_Acc": 0.981,
+      "Test_Prec": 0.9194,
+      "Test_Recall": 0.8689,
+      "Test_F1": 0.8934,
+      "Test_PR_AUC": 0.9344,
+      "Test_ROC_AUC": 0.9766
+    },
+    {
+      "Model": "GradientBoosting",
+      "CV_PR_AUC": 0.9133,
+      "CV_ROC_AUC": 0.9762,
+      "CV_F1": 0.8746,
+      "Test_Acc": 0.9799,
+      "Test_Prec": 0.9103,
+      "Test_Recall": 0.8659,
+      "Test_F1": 0.8875,
+      "Test_PR_AUC": 0.9104,
+      "Test_ROC_AUC": 0.9773
+    },
+    {
+      "Model": "KNN",
+      "CV_PR_AUC": 0.89,
+      "CV_ROC_AUC": 0.954,
+      "CV_F1": 0.8766,
+      "Test_Acc": 0.9802,
+      "Test_Prec": 0.9213,
+      "Test_Recall": 0.8567,
+      "Test_F1": 0.8878,
+      "Test_PR_AUC": 0.9102,
+      "Test_ROC_AUC": 0.9552
+    },
+    {
+      "Model": "GaussianNB",
+      "CV_PR_AUC": 0.8384,
+      "CV_ROC_AUC": 0.9555,
+      "CV_F1": 0.7428,
+      "Test_Acc": 0.9441,
+      "Test_Prec": 0.6448,
+      "Test_Recall": 0.8689,
+      "Test_F1": 0.7403,
+      "Test_PR_AUC": 0.8379,
+      "Test_ROC_AUC": 0.9456
+    }
+  ],
+  "engineered_features": [
+    "ip_cv = ip_std / (|ip_mean| + 1)",
+    "dm_cv = dm_std / (|dm_mean| + 1)",
+    "ip_dm_mean_ratio = ip_mean / (|dm_mean| + 1)",
+    "ip_skew_kurt_diff = ip_skewness - ip_kurtosis",
+    "dm_skew_kurt_diff = dm_skewness - dm_kurtosis",
+    "ip_kurt_x_std = ip_kurtosis * ip_std"
+  ],
+  "top_features": {
+    "ip_kurt_x_std": 0.549,
+    "ip_kurtosis": 0.0481,
+    "dm_std": 0.0285,
+    "ip_skewness": 0.0025,
+    "dm_cv": 0.0019,
+    "dm_skew_kurt_diff": 0.0016,
+    "ip_skew_kurt_diff": 0.001,
+    "dm_kurtosis": 0.0006,
+    "ip_cv": 0.0002,
+    "dm_skewness": 0.0001
+  },
+  "input_features": [
+    {
+      "name": "ip_mean",
+      "type": "float",
+      "min": 5.8125,
+      "median": 115.078125,
+      "max": 192.6171875
+    },
+    {
+      "name": "ip_std",
+      "type": "float",
+      "min": 24.77204176,
+      "median": 46.94747911,
+      "max": 98.77891067
+    },
+    {
+      "name": "ip_kurtosis",
+      "type": "float",
+      "min": -1.876011181,
+      "median": 0.22324002399999998,
+      "max": 8.069522046
+    },
+    {
+      "name": "ip_skewness",
+      "type": "float",
+      "min": -1.791885981,
+      "median": 0.19871040099999998,
+      "max": 68.10162173
+    },
+    {
+      "name": "dm_mean",
+      "type": "float",
+      "min": 0.213210702,
+      "median": 2.801839465,
+      "max": 223.3921405
+    },
+    {
+      "name": "dm_std",
+      "type": "float",
+      "min": 7.370432165,
+      "median": 18.461315589999998,
+      "max": 110.6422106
+    },
+    {
+      "name": "dm_kurtosis",
+      "type": "float",
+      "min": -3.139269611,
+      "median": 8.433514689,
+      "max": 34.53984419
+    },
+    {
+      "name": "dm_skewness",
+      "type": "float",
+      "min": -1.976975603,
+      "median": 83.06455613,
+      "max": 1191.000837
+    }
+  ],
+  "model_columns": [
+    "ip_mean",
+    "ip_std",
+    "ip_kurtosis",
+    "ip_skewness",
+    "dm_mean",
+    "dm_std",
+    "dm_kurtosis",
+    "dm_skewness",
+    "ip_cv",
+    "dm_cv",
+    "ip_dm_mean_ratio",
+    "ip_skew_kurt_diff",
+    "dm_skew_kurt_diff",
+    "ip_kurt_x_std"
+  ],
+  "sample_input": {
+    "ip_mean": 135.75,
+    "ip_std": 44.2327,
+    "ip_kurtosis": -0.0188,
+    "ip_skewness": 0.2274,
+    "dm_mean": 2.4189,
+    "dm_std": 13.725,
+    "dm_kurtosis": 9.4362,
+    "dm_skewness": 123.4651,
+    "ip_cv": 0.3235,
+    "dm_cv": 4.0145,
+    "ip_dm_mean_ratio": 39.7058,
+    "ip_skew_kurt_diff": 0.2463,
+    "dm_skew_kurt_diff": 114.0288,
+    "ip_kurt_x_std": -0.8318
+  },
+  "sample_raw_input": {
+    "ip_mean": 135.75,
+    "ip_std": 44.2327,
+    "ip_kurtosis": -0.0188,
+    "ip_skewness": 0.2274,
+    "dm_mean": 2.4189,
+    "dm_std": 13.725,
+    "dm_kurtosis": 9.4362,
+    "dm_skewness": 123.4651
+  },
+  "sample_prediction": {
+    "probability_pulsar": 0.0013,
+    "label": "RFI / Noise",
+    "threshold": 0.44,
+    "actual_class": 0
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "project_slug": "14-insurance-claim-cost-prediction",
+  "title": "Insurance Claim Cost Prediction",
+  "domain": "Insurance / Actuarial Science",
+  "task_type": "Regression",
+  "dataset_source": "Medical Cost Personal Dataset (insurance.csv)",
+  "dataset_files": [
+    "insurance.csv"
+  ],
+  "rows_raw": 1338,
+  "cols_raw": 7,
+  "rows_clean": 1337,
+  "target_column": "charges",
+  "target_description": "Annual medical insurance charges billed in USD",
+  "predictor_module": "predict.py",
+  "best_model": "GradientBoosting (Tuned)",
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "RMSE_USD": 4262.556393347535,
+    "MAE_USD": 2472.0809970080404,
+    "R2": 0.9011222454002707,
+    "MAPE_Pct": 33.93303105620898,
+    "CV_RMSE_USD": 4519.354654703969
+  },
+  "ablation_study": [
+    {
+      "Model": "LinearRegression",
+      "Features": "Raw (6)",
+      "CV_R2": 0.7228,
+      "Test_R2": 0.807,
+      "Test_RMSE": 5954.7582
+    },
+    {
+      "Model": "LinearRegression",
+      "Features": "Engineered (12)",
+      "CV_R2": 0.8483,
+      "Test_R2": 0.9092,
+      "Test_RMSE": 4083.8419
+    },
+    {
+      "Model": "RandomForest",
+      "Features": "Raw (6)",
+      "CV_R2": 0.8426,
+      "Test_R2": 0.9022,
+      "Test_RMSE": 4240.0994
+    },
+    {
+      "Model": "RandomForest",
+      "Features": "Engineered (12)",
+      "CV_R2": 0.8426,
+      "Test_R2": 0.9013,
+      "Test_RMSE": 4259.515
+    }
+  ],
+  "model_comparison": [
+    {
+      "Model": "ExtraTrees",
+      "CV_RMSE": 4506.254,
+      "CV_R2": 0.849,
+      "Test_RMSE": 4241.112,
+      "Test_MAE": 2364.526,
+      "Test_R2": 0.902,
+      "Test_MAPE": 30.09
+    },
+    {
+      "Model": "LinearRegression",
+      "CV_RMSE": 4516.931,
+      "CV_R2": 0.848,
+      "Test_RMSE": 4083.842,
+      "Test_MAE": 2268.177,
+      "Test_R2": 0.909,
+      "Test_MAPE": 25.581
+    },
+    {
+      "Model": "Ridge",
+      "CV_RMSE": 4518.652,
+      "CV_R2": 0.848,
+      "Test_RMSE": 4080.307,
+      "Test_MAE": 2255.951,
+      "Test_R2": 0.909,
+      "Test_MAPE": 25.631
+    },
+    {
+      "Model": "XGBoost",
+      "CV_RMSE": 4522.029,
+      "CV_R2": 0.848,
+      "Test_RMSE": 4258.904,
+      "Test_MAE": 2440.943,
+      "Test_R2": 0.901,
+      "Test_MAPE": 32.314
+    },
+    {
+      "Model": "Ridge (deg-2 Poly)",
+      "CV_RMSE": 4554.246,
+      "CV_R2": 0.846,
+      "Test_RMSE": 4192.198,
+      "Test_MAE": 2363.338,
+      "Test_R2": 0.904,
+      "Test_MAPE": 29.294
+    },
+    {
+      "Model": "GradientBoosting",
+      "CV_RMSE": 4555.354,
+      "CV_R2": 0.845,
+      "Test_RMSE": 4295.265,
+      "Test_MAE": 2473.825,
+      "Test_R2": 0.9,
+      "Test_MAPE": 32.847
+    },
+    {
+      "Model": "LightGBM",
+      "CV_RMSE": 4564.704,
+      "CV_R2": 0.845,
+      "Test_RMSE": 4294.499,
+      "Test_MAE": 2490.82,
+      "Test_R2": 0.9,
+      "Test_MAPE": 32.413
+    },
+    {
+      "Model": "RandomForest",
+      "CV_RMSE": 4591.21,
+      "CV_R2": 0.843,
+      "Test_RMSE": 4257.083,
+      "Test_MAE": 2380.902,
+      "Test_R2": 0.901,
+      "Test_MAPE": 29.658
+    },
+    {
+      "Model": "HuberRegressor",
+      "CV_RMSE": 4674.353,
+      "CV_R2": 0.837,
+      "Test_RMSE": 4216.272,
+      "Test_MAE": 1587.259,
+      "Test_R2": 0.903,
+      "Test_MAPE": 12.008
+    },
+    {
+      "Model": "Log-Target Ridge",
+      "CV_RMSE": 9193.108,
+      "CV_R2": 0.38,
+      "Test_RMSE": 7758.759,
+      "Test_MAE": 3928.82,
+      "Test_R2": 0.672,
+      "Test_MAPE": 24.445
+    }
+  ],
+  "engineered_features": [
+    "is_smoker = (smoker == 'yes')",
+    "is_obese = (bmi >= 30)",
+    "smoker_x_obese = is_smoker * is_obese",
+    "smoker_x_bmi = is_smoker * bmi",
+    "age_x_bmi = age * bmi / 100",
+    "has_children = (children > 0)"
+  ],
+  "top_features": {
+    "smoker_x_bmi": 8521.4,
+    "age": 1907.33,
+    "smoker": 1077.0,
+    "age_x_bmi": 548.65,
+    "is_smoker": 340.85,
+    "bmi": 147.39,
+    "children": 112.11,
+    "region": 24.12,
+    "has_children": 7.64,
+    "sex": 5.19
+  },
+  "input_features": [
+    {
+      "name": "age",
+      "type": "float",
+      "min": 18.0,
+      "median": 39.0,
+      "max": 64.0
+    },
+    {
+      "name": "sex",
+      "type": "category",
+      "categories": [
+        "female",
+        "male"
+      ],
+      "default": "male"
+    },
+    {
+      "name": "bmi",
+      "type": "float",
+      "min": 15.96,
+      "median": 30.4,
+      "max": 53.13
+    },
+    {
+      "name": "children",
+      "type": "float",
+      "min": 0.0,
+      "median": 1.0,
+      "max": 5.0
+    },
+    {
+      "name": "smoker",
+      "type": "category",
+      "categories": [
+        "no",
+        "yes"
+      ],
+      "default": "no"
+    },
+    {
+      "name": "region",
+      "type": "category",
+      "categories": [
+        "northeast",
+        "northwest",
+        "southeast",
+        "southwest"
+      ],
+      "default": "southeast"
+    }
+  ],
+  "model_columns": [
+    "age",
+    "sex",
+    "bmi",
+    "children",
+    "smoker",
+    "region",
+    "is_smoker",
+    "is_obese",
+    "smoker_x_obese",
+    "smoker_x_bmi",
+    "age_x_bmi",
+    "has_children"
+  ],
+  "sample_input": {
+    "age": 49,
+    "sex": "male",
+    "bmi": 22.515,
+    "children": 0,
+    "smoker": "no",
+    "region": "northeast",
+    "is_smoker": 0.0,
+    "is_obese": 0.0,
+    "smoker_x_obese": 0.0,
+    "smoker_x_bmi": 0.0,
+    "age_x_bmi": 11.032350000000001,
+    "has_children": 0.0
+  },
+  "sample_raw_input": {
+    "age": 49,
+    "sex": "male",
+    "bmi": 22.515,
+    "children": 0,
+    "smoker": "no",
+    "region": "northeast"
+  },
+  "sample_prediction": {
+    "predicted_charges_usd": 10114.84,
+    "actual_charges_usd": 8688.86
+  }
+}

@@ -1,0 +1,525 @@
+{
+  "project_slug": "10-network-intrusion-detection",
+  "title": "Network Intrusion Detection (NSL-KDD)",
+  "domain": "Cybersecurity / Network IDS",
+  "task_type": "Multiclass Classification (5 classes)",
+  "dataset_source": "NSL-KDD Benchmark Dataset (KDDTrain+.txt)",
+  "dataset_files": [
+    "KDDTrain+.txt"
+  ],
+  "rows_raw": 125973,
+  "cols_raw": 43,
+  "rows_clean": 125973,
+  "target_column": "attack_cat",
+  "target_description": "Normal, DoS, Probe, R2L, U2R (extreme imbalance: U2R=0.04%)",
+  "class_names": [
+    "Normal",
+    "DoS",
+    "Probe",
+    "R2L",
+    "U2R"
+  ],
+  "best_model": "XGBoost",
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "Accuracy": 0.9990871204604088,
+    "Macro_F1": 0.964647398211202,
+    "Weighted_F1": 0.9990832663400343,
+    "ROC_AUC_OvR": 0.999906337333087,
+    "R2L_Recall": 0.9798994974874372,
+    "U2R_Recall": 0.8
+  },
+  "model_comparison": [
+    {
+      "Model": "XGBoost",
+      "CV_Macro_F1": 0.8603,
+      "Test_Acc": 0.9991,
+      "Test_Macro_F1": 0.9646,
+      "Test_Weighted_F1": 0.9991,
+      "U2R_Recall": 0.8,
+      "R2L_Recall": 0.9799
+    },
+    {
+      "Model": "LightGBM",
+      "CV_Macro_F1": 0.8808,
+      "Test_Acc": 0.9994,
+      "Test_Macro_F1": 0.9607,
+      "Test_Weighted_F1": 0.9994,
+      "U2R_Recall": 0.9,
+      "R2L_Recall": 0.9849
+    },
+    {
+      "Model": "RandomForest",
+      "CV_Macro_F1": 0.831,
+      "Test_Acc": 0.9987,
+      "Test_Macro_F1": 0.9475,
+      "Test_Weighted_F1": 0.9986,
+      "U2R_Recall": 0.7,
+      "R2L_Recall": 0.9497
+    },
+    {
+      "Model": "ExtraTrees",
+      "CV_Macro_F1": 0.8934,
+      "Test_Acc": 0.997,
+      "Test_Macro_F1": 0.9222,
+      "Test_Weighted_F1": 0.9971,
+      "U2R_Recall": 0.8,
+      "R2L_Recall": 0.9849
+    },
+    {
+      "Model": "DecisionTree",
+      "CV_Macro_F1": 0.8173,
+      "Test_Acc": 0.9924,
+      "Test_Macro_F1": 0.8243,
+      "Test_Weighted_F1": 0.9932,
+      "U2R_Recall": 0.6,
+      "R2L_Recall": 0.9799
+    },
+    {
+      "Model": "HistGradientBoost",
+      "CV_Macro_F1": 0.8,
+      "Test_Acc": 0.9956,
+      "Test_Macro_F1": 0.8017,
+      "Test_Weighted_F1": 0.9961,
+      "U2R_Recall": 0.2,
+      "R2L_Recall": 0.9347
+    },
+    {
+      "Model": "LogisticRegression",
+      "CV_Macro_F1": 0.6861,
+      "Test_Acc": 0.9635,
+      "Test_Macro_F1": 0.6922,
+      "Test_Weighted_F1": 0.9704,
+      "U2R_Recall": 0.8,
+      "R2L_Recall": 0.9497
+    },
+    {
+      "Model": "GaussianNB",
+      "CV_Macro_F1": 0.5175,
+      "Test_Acc": 0.7532,
+      "Test_Macro_F1": 0.518,
+      "Test_Weighted_F1": 0.813,
+      "U2R_Recall": 0.9,
+      "R2L_Recall": 0.4975
+    }
+  ],
+  "input_features": [
+    {
+      "name": "duration",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 42908.0
+    },
+    {
+      "name": "protocol_type",
+      "type": "category",
+      "categories": [
+        "icmp",
+        "tcp",
+        "udp"
+      ],
+      "default": "tcp"
+    },
+    {
+      "name": "service",
+      "type": "category",
+      "categories": [
+        "IRC",
+        "X11",
+        "Z39_50",
+        "aol",
+        "auth",
+        "bgp",
+        "courier",
+        "csnet_ns",
+        "ctf",
+        "daytime",
+        "discard",
+        "domain",
+        "domain_u",
+        "echo",
+        "eco_i",
+        "ecr_i",
+        "efs",
+        "exec",
+        "finger",
+        "ftp",
+        "ftp_data",
+        "gopher",
+        "harvest",
+        "hostnames",
+        "http",
+        "http_2784",
+        "http_443",
+        "http_8001",
+        "imap4",
+        "iso_tsap",
+        "klogin",
+        "kshell",
+        "ldap",
+        "link",
+        "login",
+        "mtp",
+        "name",
+        "netbios_dgm",
+        "netbios_ns",
+        "netbios_ssn",
+        "netstat",
+        "nnsp",
+        "nntp",
+        "ntp_u",
+        "other",
+        "pm_dump",
+        "pop_2",
+        "pop_3",
+        "printer",
+        "private",
+        "red_i",
+        "remote_job",
+        "rje",
+        "shell",
+        "smtp",
+        "sql_net",
+        "ssh",
+        "sunrpc",
+        "supdup",
+        "systat",
+        "telnet",
+        "tftp_u",
+        "tim_i",
+        "time",
+        "urh_i",
+        "urp_i",
+        "uucp",
+        "uucp_path",
+        "vmnet",
+        "whois"
+      ],
+      "default": "http"
+    },
+    {
+      "name": "flag",
+      "type": "category",
+      "categories": [
+        "OTH",
+        "REJ",
+        "RSTO",
+        "RSTOS0",
+        "RSTR",
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "SF",
+        "SH"
+      ],
+      "default": "SF"
+    },
+    {
+      "name": "src_bytes",
+      "type": "float",
+      "min": 0.0,
+      "median": 44.0,
+      "max": 1379963888.0
+    },
+    {
+      "name": "dst_bytes",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1309937401.0
+    },
+    {
+      "name": "land",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    {
+      "name": "wrong_fragment",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 3.0
+    },
+    {
+      "name": "urgent",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 3.0
+    },
+    {
+      "name": "hot",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 77.0
+    },
+    {
+      "name": "num_failed_logins",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 5.0
+    },
+    {
+      "name": "logged_in",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    {
+      "name": "num_compromised",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 7479.0
+    },
+    {
+      "name": "root_shell",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    {
+      "name": "su_attempted",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 2.0
+    },
+    {
+      "name": "num_root",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 7468.0
+    },
+    {
+      "name": "num_file_creations",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 43.0
+    },
+    {
+      "name": "num_shells",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 2.0
+    },
+    {
+      "name": "num_access_files",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 9.0
+    },
+    {
+      "name": "is_host_login",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    {
+      "name": "is_guest_login",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    {
+      "name": "count",
+      "type": "float",
+      "min": 0.0,
+      "median": 14.0,
+      "max": 511.0
+    },
+    {
+      "name": "srv_count",
+      "type": "float",
+      "min": 0.0,
+      "median": 8.0,
+      "max": 511.0
+    },
+    {
+      "name": "serror_rate",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    {
+      "name": "srv_serror_rate",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    {
+      "name": "rerror_rate",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    {
+      "name": "srv_rerror_rate",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    {
+      "name": "same_srv_rate",
+      "type": "float",
+      "min": 0.0,
+      "median": 1.0,
+      "max": 1.0
+    },
+    {
+      "name": "diff_srv_rate",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    {
+      "name": "srv_diff_host_rate",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    {
+      "name": "dst_host_count",
+      "type": "float",
+      "min": 0.0,
+      "median": 255.0,
+      "max": 255.0
+    },
+    {
+      "name": "dst_host_srv_count",
+      "type": "float",
+      "min": 0.0,
+      "median": 63.0,
+      "max": 255.0
+    },
+    {
+      "name": "dst_host_same_srv_rate",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.51,
+      "max": 1.0
+    },
+    {
+      "name": "dst_host_diff_srv_rate",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.02,
+      "max": 1.0
+    },
+    {
+      "name": "dst_host_same_src_port_rate",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    {
+      "name": "dst_host_srv_diff_host_rate",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    {
+      "name": "dst_host_serror_rate",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    {
+      "name": "dst_host_srv_serror_rate",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    {
+      "name": "dst_host_rerror_rate",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    {
+      "name": "dst_host_srv_rerror_rate",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    }
+  ],
+  "sample_input": {
+    "duration": 0,
+    "protocol_type": "udp",
+    "service": "domain_u",
+    "flag": "SF",
+    "src_bytes": 43,
+    "dst_bytes": 135,
+    "land": 0,
+    "wrong_fragment": 0,
+    "urgent": 0,
+    "hot": 0,
+    "num_failed_logins": 0,
+    "logged_in": 0,
+    "num_compromised": 0,
+    "root_shell": 0,
+    "su_attempted": 0,
+    "num_root": 0,
+    "num_file_creations": 0,
+    "num_shells": 0,
+    "num_access_files": 0,
+    "is_host_login": 0,
+    "is_guest_login": 0,
+    "count": 137,
+    "srv_count": 219,
+    "serror_rate": 0.0,
+    "srv_serror_rate": 0.0,
+    "rerror_rate": 0.0,
+    "srv_rerror_rate": 0.0,
+    "same_srv_rate": 1.0,
+    "diff_srv_rate": 0.0,
+    "srv_diff_host_rate": 0.02,
+    "dst_host_count": 255,
+    "dst_host_srv_count": 254,
+    "dst_host_same_srv_rate": 1.0,
+    "dst_host_diff_srv_rate": 0.01,
+    "dst_host_same_src_port_rate": 0.0,
+    "dst_host_srv_diff_host_rate": 0.0,
+    "dst_host_serror_rate": 0.0,
+    "dst_host_srv_serror_rate": 0.0,
+    "dst_host_rerror_rate": 0.0,
+    "dst_host_srv_rerror_rate": 0.0
+  },
+  "sample_prediction": {
+    "predicted_attack": "Normal",
+    "probabilities": {
+      "Normal": 1.0,
+      "DoS": 0.0,
+      "Probe": 0.0,
+      "R2L": 0.0,
+      "U2R": 0.0
+    },
+    "actual_attack": "Normal"
+  }
+}

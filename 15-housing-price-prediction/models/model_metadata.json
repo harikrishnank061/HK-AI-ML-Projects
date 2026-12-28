@@ -1,0 +1,260 @@
+{
+  "project_slug": "15-housing-price-prediction",
+  "title": "California Housing Price Prediction",
+  "domain": "Real Estate / PropTech",
+  "task_type": "Geospatial Regression",
+  "dataset_source": "California Housing Census Dataset (housing.csv)",
+  "dataset_files": [
+    "housing.csv"
+  ],
+  "rows_raw": 20640,
+  "cols_raw": 10,
+  "rows_clean": 20640,
+  "target_column": "median_house_value",
+  "target_description": "District median home value in USD (right-censored at $500,001)",
+  "predictor_module": "predict.py",
+  "best_model": "LightGBM (Tuned)",
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "RMSE_USD": 42049.850265451976,
+    "MAE_USD": 27278.661406723513,
+    "R2": 0.8643313483573802,
+    "CV_RMSE_USD": 44104.28812394598
+  },
+  "ablation_study": [
+    {
+      "Model": "Ridge",
+      "Features": "Raw (9)",
+      "CV_RMSE": 69237.47,
+      "Test_RMSE": 67465.29,
+      "Test_R2": 0.65
+    },
+    {
+      "Model": "Ridge",
+      "Features": "Engineered (16)",
+      "CV_RMSE": 65794.18,
+      "Test_RMSE": 63638.84,
+      "Test_R2": 0.69
+    },
+    {
+      "Model": "RandomForest",
+      "Features": "Raw (9)",
+      "CV_RMSE": 50712.27,
+      "Test_RMSE": 48281.71,
+      "Test_R2": 0.82
+    },
+    {
+      "Model": "RandomForest",
+      "Features": "Engineered (16)",
+      "CV_RMSE": 49125.19,
+      "Test_RMSE": 47454.76,
+      "Test_R2": 0.83
+    }
+  ],
+  "model_comparison": [
+    {
+      "Model": "LightGBM",
+      "CV_RMSE": 44605.84,
+      "CV_R2": 0.85,
+      "Test_RMSE": 42057.1,
+      "Test_MAE": 27601.37,
+      "Test_R2": 0.86
+    },
+    {
+      "Model": "XGBoost",
+      "CV_RMSE": 44705.99,
+      "CV_R2": 0.85,
+      "Test_RMSE": 42561.86,
+      "Test_MAE": 27635.75,
+      "Test_R2": 0.86
+    },
+    {
+      "Model": "HistGradientBoost",
+      "CV_RMSE": 45911.15,
+      "CV_R2": 0.84,
+      "Test_RMSE": 43488.34,
+      "Test_MAE": 28979.34,
+      "Test_R2": 0.85
+    },
+    {
+      "Model": "RandomForest",
+      "CV_RMSE": 48534.73,
+      "CV_R2": 0.82,
+      "Test_RMSE": 46644.89,
+      "Test_MAE": 30187.71,
+      "Test_R2": 0.83
+    },
+    {
+      "Model": "ExtraTrees",
+      "CV_RMSE": 50319.75,
+      "CV_R2": 0.81,
+      "Test_RMSE": 48450.24,
+      "Test_MAE": 32181.52,
+      "Test_R2": 0.82
+    },
+    {
+      "Model": "KNN",
+      "CV_RMSE": 56604.2,
+      "CV_R2": 0.76,
+      "Test_RMSE": 55198.86,
+      "Test_MAE": 37076.38,
+      "Test_R2": 0.77
+    },
+    {
+      "Model": "Ridge",
+      "CV_RMSE": 65794.18,
+      "CV_R2": 0.68,
+      "Test_RMSE": 63638.84,
+      "Test_MAE": 45841.41,
+      "Test_R2": 0.69
+    },
+    {
+      "Model": "LinearRegression",
+      "CV_RMSE": 65824.55,
+      "CV_R2": 0.68,
+      "Test_RMSE": 63512.18,
+      "Test_MAE": 45758.61,
+      "Test_R2": 0.69
+    }
+  ],
+  "engineered_features": [
+    "rooms_per_hh = total_rooms / households",
+    "bedrooms_ratio = total_bedrooms / total_rooms",
+    "pop_per_hh = population / households",
+    "income_per_person = median_income / max(pop_per_hh, 0.5)",
+    "dist_sf_km / dist_la_km / dist_sd_km = Haversine distance to SF, LA, SD"
+  ],
+  "top_features": {
+    "latitude": 33192.8,
+    "income_per_person": 29354.2,
+    "longitude": 26395.4,
+    "dist_la_km": 20455.3,
+    "ocean_proximity": 14602.7,
+    "dist_sf_km": 9949.0,
+    "rooms_per_hh": 7906.9,
+    "housing_median_age": 5323.6,
+    "dist_sd_km": 5036.0,
+    "median_income": 4393.1
+  },
+  "input_features": [
+    {
+      "name": "longitude",
+      "type": "float",
+      "min": -124.35,
+      "median": -118.49,
+      "max": -114.31
+    },
+    {
+      "name": "latitude",
+      "type": "float",
+      "min": 32.54,
+      "median": 34.26,
+      "max": 41.95
+    },
+    {
+      "name": "housing_median_age",
+      "type": "float",
+      "min": 1.0,
+      "median": 29.0,
+      "max": 52.0
+    },
+    {
+      "name": "total_rooms",
+      "type": "float",
+      "min": 2.0,
+      "median": 2127.0,
+      "max": 39320.0
+    },
+    {
+      "name": "total_bedrooms",
+      "type": "float",
+      "min": 1.0,
+      "median": 435.0,
+      "max": 6445.0
+    },
+    {
+      "name": "population",
+      "type": "float",
+      "min": 3.0,
+      "median": 1166.0,
+      "max": 35682.0
+    },
+    {
+      "name": "households",
+      "type": "float",
+      "min": 1.0,
+      "median": 409.0,
+      "max": 6082.0
+    },
+    {
+      "name": "median_income",
+      "type": "float",
+      "min": 0.4999,
+      "median": 3.5347999999999997,
+      "max": 15.0001
+    },
+    {
+      "name": "ocean_proximity",
+      "type": "category",
+      "categories": [
+        "<1H OCEAN",
+        "INLAND",
+        "ISLAND",
+        "NEAR BAY",
+        "NEAR OCEAN"
+      ],
+      "default": "<1H OCEAN"
+    }
+  ],
+  "model_columns": [
+    "longitude",
+    "latitude",
+    "housing_median_age",
+    "total_rooms",
+    "total_bedrooms",
+    "population",
+    "households",
+    "median_income",
+    "ocean_proximity",
+    "rooms_per_hh",
+    "bedrooms_ratio",
+    "pop_per_hh",
+    "income_per_person",
+    "dist_sf_km",
+    "dist_la_km",
+    "dist_sd_km"
+  ],
+  "sample_input": {
+    "longitude": -118.39,
+    "latitude": 34.12,
+    "housing_median_age": 29.0,
+    "total_rooms": 6447.0,
+    "total_bedrooms": 1012.0,
+    "population": 2184.0,
+    "households": 960.0,
+    "median_income": 8.2816,
+    "ocean_proximity": "<1H OCEAN",
+    "rooms_per_hh": 6.715625,
+    "bedrooms_ratio": 0.1569722351481309,
+    "pop_per_hh": 2.275,
+    "income_per_person": 3.6402637362637362,
+    "dist_sf_km": 544.6086364247685,
+    "dist_la_km": 15.438814005014724,
+    "dist_sd_km": 193.36585090225475
+  },
+  "sample_raw_input": {
+    "longitude": -118.39,
+    "latitude": 34.12,
+    "housing_median_age": 29.0,
+    "total_rooms": 6447.0,
+    "total_bedrooms": 1012.0,
+    "population": 2184.0,
+    "households": 960.0,
+    "median_income": 8.2816,
+    "ocean_proximity": "<1H OCEAN"
+  },
+  "sample_prediction": {
+    "predicted_value_usd": 500001.0,
+    "actual_value_usd": 500001.0
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "project_slug": "22-airline-sentiment-analysis-nlp",
+  "title": "US Airline Tweet Sentiment Analysis (NLP + Hybrid Features)",
+  "domain": "NLP / Customer Experience",
+  "task_type": "Multiclass Text Classification (3 classes)",
+  "dataset_source": "Twitter US Airline Sentiment Dataset (Tweets.csv)",
+  "dataset_files": [
+    "Tweets.csv"
+  ],
+  "rows_raw": 14640,
+  "cols_raw": 15,
+  "rows_clean": 14427,
+  "target_column": "airline_sentiment",
+  "target_description": "0=negative, 1=neutral, 2=positive",
+  "class_names": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "predictor_module": "predict.py",
+  "input_mode": "hybrid_text",
+  "best_model": "LogisticReg (Unweighted)",
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "Accuracy": 0.8139293139293139,
+    "Macro_F1": 0.7580053220977936,
+    "Weighted_F1": 0.8104269941557889,
+    "ROC_AUC_OvR": 0.9218975718717889
+  },
+  "model_comparison": [
+    {
+      "Model": "LogisticReg (Unweighted)",
+      "CV_Macro_F1": 0.7471,
+      "CV_Acc": 0.8075,
+      "Test_Acc": 0.8139,
+      "Test_Macro_F1": 0.758,
+      "Test_Weighted_F1": 0.8104,
+      "Test_ROC_OvR": 0.9219
+    },
+    {
+      "Model": "LogisticRegression",
+      "CV_Macro_F1": 0.7435,
+      "CV_Acc": 0.7906,
+      "Test_Acc": 0.7945,
+      "Test_Macro_F1": 0.7534,
+      "Test_Weighted_F1": 0.7996,
+      "Test_ROC_OvR": 0.9177
+    },
+    {
+      "Model": "Calibrated LinearSVC",
+      "CV_Macro_F1": 0.7429,
+      "CV_Acc": 0.8086,
+      "Test_Acc": 0.8198,
+      "Test_Macro_F1": 0.7608,
+      "Test_Weighted_F1": 0.814,
+      "Test_ROC_OvR": 0.9227
+    },
+    {
+      "Model": "LightGBM",
+      "CV_Macro_F1": 0.7409,
+      "CV_Acc": 0.7874,
+      "Test_Acc": 0.7921,
+      "Test_Macro_F1": 0.75,
+      "Test_Weighted_F1": 0.7979,
+      "Test_ROC_OvR": 0.9121
+    },
+    {
+      "Model": "SGD (Log Loss)",
+      "CV_Macro_F1": 0.735,
+      "CV_Acc": 0.7967,
+      "Test_Acc": 0.8046,
+      "Test_Macro_F1": 0.743,
+      "Test_Weighted_F1": 0.801,
+      "Test_ROC_OvR": 0.9176
+    },
+    {
+      "Model": "MultinomialNB",
+      "CV_Macro_F1": 0.7347,
+      "CV_Acc": 0.7963,
+      "Test_Acc": 0.7914,
+      "Test_Macro_F1": 0.7292,
+      "Test_Weighted_F1": 0.7888,
+      "Test_ROC_OvR": 0.9022
+    },
+    {
+      "Model": "ComplementNB",
+      "CV_Macro_F1": 0.7276,
+      "CV_Acc": 0.7872,
+      "Test_Acc": 0.7914,
+      "Test_Macro_F1": 0.7357,
+      "Test_Weighted_F1": 0.7909,
+      "Test_ROC_OvR": 0.905
+    },
+    {
+      "Model": "RandomForest",
+      "CV_Macro_F1": 0.701,
+      "CV_Acc": 0.7705,
+      "Test_Acc": 0.7744,
+      "Test_Macro_F1": 0.7143,
+      "Test_Weighted_F1": 0.7751,
+      "Test_ROC_OvR": 0.8853
+    },
+    {
+      "Model": "ExtraTrees",
+      "CV_Macro_F1": 0.6966,
+      "CV_Acc": 0.7566,
+      "Test_Acc": 0.7585,
+      "Test_Macro_F1": 0.7094,
+      "Test_Weighted_F1": 0.7651,
+      "Test_ROC_OvR": 0.8796
+    }
+  ],
+  "engineered_features": [
+    "Word TF-IDF (1,2)",
+    "Char-WB TF-IDF (3,5)",
+    "char_len",
+    "word_len",
+    "excl_cnt",
+    "quest_cnt",
+    "upper_ratio",
+    "elongated_cnt",
+    "hashtag_cnt",
+    "has_url",
+    "neg_lex_cnt",
+    "pos_lex_cnt"
+  ],
+  "input_features": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Thank you for a smooth flight!"
+    }
+  ],
+  "sample_input": {
+    "clean_text": "My flight has been delayed 5 hours and nobody at customer service will help!",
+    "char_len": 76.0,
+    "word_len": 14.0,
+    "excl_cnt": 1.0,
+    "quest_cnt": 0.0,
+    "upper_ratio": 0.013157894736842105,
+    "elongated_cnt": 0.0,
+    "hashtag_cnt": 0.0,
+    "has_url": 0.0,
+    "neg_lex_cnt": 2.0,
+    "pos_lex_cnt": 0.0
+  },
+  "sample_raw_input": {
+    "text": "My flight has been delayed 5 hours and nobody at customer service will help!"
+  },
+  "sample_prediction": {
+    "predicted_sentiment": "negative",
+    "probabilities": {
+      "negative": 0.9981,
+      "neutral": 0.0005,
+      "positive": 0.0015
+    }
+  }
+}

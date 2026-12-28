@@ -1,0 +1,263 @@
+{
+  "project_slug": "19-concrete-compressive-strength",
+  "title": "Concrete Compressive Strength Prediction",
+  "domain": "Civil Engineering / Materials",
+  "task_type": "Regression",
+  "dataset_source": "UCI Machine Learning Repository \u2014 Concrete Compressive Strength (Yeh, 1998)",
+  "dataset_files": [
+    "Concrete_Data.xls"
+  ],
+  "rows_raw": 1030,
+  "cols_raw": 9,
+  "rows_clean": 1005,
+  "target_column": "strength_mpa",
+  "target_description": "Concrete compressive strength in Megapascals (MPa)",
+  "predictor_module": "predict.py",
+  "best_model": "XGBoost (Tuned)",
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "RMSE_MPa": 4.168556253352828,
+    "MAE_MPa": 2.6746406666545757,
+    "R2": 0.941752527513131,
+    "CV_RMSE_MPa": 4.12818516679104
+  },
+  "ablation_study": [
+    {
+      "Model": "Ridge",
+      "Features": "Raw (8)",
+      "CV_R2": 0.589,
+      "Test_R2": 0.579,
+      "Test_RMSE": 11.2067
+    },
+    {
+      "Model": "Ridge",
+      "Features": "Engineered (15)",
+      "CV_R2": 0.8188,
+      "Test_R2": 0.8164,
+      "Test_RMSE": 7.4008
+    },
+    {
+      "Model": "RandomForest",
+      "Features": "Raw (8)",
+      "CV_R2": 0.8863,
+      "Test_R2": 0.912,
+      "Test_RMSE": 5.1245
+    },
+    {
+      "Model": "RandomForest",
+      "Features": "Engineered (15)",
+      "CV_R2": 0.9008,
+      "Test_R2": 0.9217,
+      "Test_RMSE": 4.8329
+    }
+  ],
+  "model_comparison": [
+    {
+      "Model": "LightGBM",
+      "CV_RMSE": 4.421,
+      "CV_R2": 0.923,
+      "Test_RMSE": 4.287,
+      "Test_MAE": 2.74,
+      "Test_R2": 0.938
+    },
+    {
+      "Model": "XGBoost",
+      "CV_RMSE": 4.451,
+      "CV_R2": 0.922,
+      "Test_RMSE": 3.97,
+      "Test_MAE": 2.649,
+      "Test_R2": 0.947
+    },
+    {
+      "Model": "GradientBoosting",
+      "CV_RMSE": 4.519,
+      "CV_R2": 0.92,
+      "Test_RMSE": 4.106,
+      "Test_MAE": 2.79,
+      "Test_R2": 0.943
+    },
+    {
+      "Model": "MLPRegressor",
+      "CV_RMSE": 4.838,
+      "CV_R2": 0.907,
+      "Test_RMSE": 5.956,
+      "Test_MAE": 4.308,
+      "Test_R2": 0.881
+    },
+    {
+      "Model": "ExtraTrees",
+      "CV_RMSE": 4.969,
+      "CV_R2": 0.903,
+      "Test_RMSE": 4.544,
+      "Test_MAE": 2.854,
+      "Test_R2": 0.931
+    },
+    {
+      "Model": "RandomForest",
+      "CV_RMSE": 5.012,
+      "CV_R2": 0.901,
+      "Test_RMSE": 4.842,
+      "Test_MAE": 3.448,
+      "Test_R2": 0.921
+    },
+    {
+      "Model": "SVR (RBF)",
+      "CV_RMSE": 5.071,
+      "CV_R2": 0.898,
+      "Test_RMSE": 5.177,
+      "Test_MAE": 3.309,
+      "Test_R2": 0.91
+    },
+    {
+      "Model": "KNN",
+      "CV_RMSE": 6.312,
+      "CV_R2": 0.843,
+      "Test_RMSE": 5.835,
+      "Test_MAE": 3.821,
+      "Test_R2": 0.886
+    },
+    {
+      "Model": "LinearRegression",
+      "CV_RMSE": 6.767,
+      "CV_R2": 0.819,
+      "Test_RMSE": 7.392,
+      "Test_MAE": 5.724,
+      "Test_R2": 0.817
+    },
+    {
+      "Model": "Ridge",
+      "CV_RMSE": 6.774,
+      "CV_R2": 0.819,
+      "Test_RMSE": 7.401,
+      "Test_MAE": 5.722,
+      "Test_R2": 0.816
+    }
+  ],
+  "engineered_features": [
+    "total_binder = cement + blast_furnace_slag + fly_ash",
+    "water_to_cement = water / (cement + 1)",
+    "water_to_binder = water / (total_binder + 1)",
+    "total_aggregate = coarse_aggregate + fine_aggregate",
+    "coarse_to_fine = coarse_aggregate / (fine_aggregate + 1)",
+    "superplast_to_binder = superplasticizer / (total_binder + 1)",
+    "log_age_days = log1p(age_days)"
+  ],
+  "top_features": {
+    "age_days": 7.785,
+    "water_to_binder": 5.763,
+    "water_to_cement": 3.248,
+    "total_binder": 1.424,
+    "log_age_days": 1.185,
+    "water": 0.76,
+    "cement": 0.514,
+    "blast_furnace_slag": 0.507,
+    "fly_ash": 0.472,
+    "fine_aggregate": 0.288
+  },
+  "input_features": [
+    {
+      "name": "cement",
+      "type": "float",
+      "min": 102.0,
+      "median": 265.0,
+      "max": 540.0
+    },
+    {
+      "name": "blast_furnace_slag",
+      "type": "float",
+      "min": 0.0,
+      "median": 20.0,
+      "max": 359.4
+    },
+    {
+      "name": "fly_ash",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 200.1
+    },
+    {
+      "name": "water",
+      "type": "float",
+      "min": 121.75,
+      "median": 185.7,
+      "max": 247.0
+    },
+    {
+      "name": "superplasticizer",
+      "type": "float",
+      "min": 0.0,
+      "median": 6.1,
+      "max": 32.2
+    },
+    {
+      "name": "coarse_aggregate",
+      "type": "float",
+      "min": 801.0,
+      "median": 968.0,
+      "max": 1145.0
+    },
+    {
+      "name": "fine_aggregate",
+      "type": "float",
+      "min": 594.0,
+      "median": 780.0,
+      "max": 992.6
+    },
+    {
+      "name": "age_days",
+      "type": "float",
+      "min": 1.0,
+      "median": 28.0,
+      "max": 365.0
+    }
+  ],
+  "model_columns": [
+    "cement",
+    "blast_furnace_slag",
+    "fly_ash",
+    "water",
+    "superplasticizer",
+    "coarse_aggregate",
+    "fine_aggregate",
+    "age_days",
+    "total_binder",
+    "water_to_cement",
+    "water_to_binder",
+    "total_aggregate",
+    "coarse_to_fine",
+    "superplast_to_binder",
+    "log_age_days"
+  ],
+  "sample_input": {
+    "cement": 152.7,
+    "blast_furnace_slag": 144.7,
+    "fly_ash": 0.0,
+    "water": 178.1,
+    "superplasticizer": 8.0,
+    "coarse_aggregate": 999.7,
+    "fine_aggregate": 822.2,
+    "age_days": 28.0,
+    "total_binder": 297.4,
+    "water_to_cement": 1.1588,
+    "water_to_binder": 0.5968,
+    "total_aggregate": 1821.9,
+    "coarse_to_fine": 1.2144,
+    "superplast_to_binder": 0.0268,
+    "log_age_days": 3.3673
+  },
+  "sample_raw_input": {
+    "cement": 152.7,
+    "blast_furnace_slag": 144.7,
+    "fly_ash": 0.0,
+    "water": 178.1,
+    "superplasticizer": 8.0,
+    "coarse_aggregate": 999.7,
+    "fine_aggregate": 822.2,
+    "age_days": 28.0
+  },
+  "sample_prediction": {
+    "predicted_strength_mpa": 18.65,
+    "actual_strength_mpa": 19.01
+  }
+}

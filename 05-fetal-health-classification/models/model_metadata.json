@@ -1,0 +1,325 @@
+{
+  "project_slug": "05-fetal-health-classification",
+  "title": "Fetal Health Classification",
+  "domain": "Healthcare / Obstetrics",
+  "task_type": "Multiclass Classification (3 classes)",
+  "dataset_source": "UCI Machine Learning Repository \u2014 Cardiotocography (CTG.xls)",
+  "dataset_files": [
+    "CTG.xls"
+  ],
+  "rows_raw": 2129,
+  "cols_raw": 46,
+  "rows_clean": 2126,
+  "target_column": "fetal_health",
+  "target_description": "0 = Normal, 1 = Suspect, 2 = Pathological",
+  "class_names": [
+    "Normal",
+    "Suspect",
+    "Pathological"
+  ],
+  "best_model": "XGBoost (Tuned)",
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "Accuracy": 0.9295774647887324,
+    "Macro_F1": 0.8664973960331447,
+    "Weighted_F1": 0.9266156093703961,
+    "Pathological_Recall": 0.8285714285714286,
+    "ROC_AUC_OvR": 0.9830971226069583,
+    "CV_Macro_F1": 0.9287731474287257
+  },
+  "model_comparison": [
+    {
+      "Model": "LightGBM",
+      "CV_Macro_F1": 0.9259,
+      "CV_ROC_OvR": 0.9873,
+      "Test_Acc": 0.939,
+      "Test_Macro_F1": 0.8859,
+      "Test_Weighted_F1": 0.9372,
+      "Pathological_Recall": 0.9143,
+      "Test_ROC_OvR": 0.9811
+    },
+    {
+      "Model": "XGBoost",
+      "CV_Macro_F1": 0.9227,
+      "CV_ROC_OvR": 0.9882,
+      "Test_Acc": 0.939,
+      "Test_Macro_F1": 0.884,
+      "Test_Weighted_F1": 0.9367,
+      "Pathological_Recall": 0.8571,
+      "Test_ROC_OvR": 0.984
+    },
+    {
+      "Model": "GradientBoosting",
+      "CV_Macro_F1": 0.9225,
+      "CV_ROC_OvR": 0.9856,
+      "Test_Acc": 0.939,
+      "Test_Macro_F1": 0.8794,
+      "Test_Weighted_F1": 0.9371,
+      "Pathological_Recall": 0.8857,
+      "Test_ROC_OvR": 0.9596
+    },
+    {
+      "Model": "SMOTE + RandomForest",
+      "CV_Macro_F1": 0.9065,
+      "CV_ROC_OvR": 0.986,
+      "Test_Acc": 0.9319,
+      "Test_Macro_F1": 0.8751,
+      "Test_Weighted_F1": 0.9329,
+      "Pathological_Recall": 0.8857,
+      "Test_ROC_OvR": 0.9825
+    },
+    {
+      "Model": "RandomForest",
+      "CV_Macro_F1": 0.8959,
+      "CV_ROC_OvR": 0.9862,
+      "Test_Acc": 0.9319,
+      "Test_Macro_F1": 0.8725,
+      "Test_Weighted_F1": 0.9283,
+      "Pathological_Recall": 0.8857,
+      "Test_ROC_OvR": 0.9825
+    },
+    {
+      "Model": "ExtraTrees",
+      "CV_Macro_F1": 0.8652,
+      "CV_ROC_OvR": 0.9796,
+      "Test_Acc": 0.9225,
+      "Test_Macro_F1": 0.8436,
+      "Test_Weighted_F1": 0.9205,
+      "Pathological_Recall": 0.8,
+      "Test_ROC_OvR": 0.9777
+    },
+    {
+      "Model": "SVC (RBF)",
+      "CV_Macro_F1": 0.8488,
+      "CV_ROC_OvR": 0.9785,
+      "Test_Acc": 0.885,
+      "Test_Macro_F1": 0.8267,
+      "Test_Weighted_F1": 0.8936,
+      "Pathological_Recall": 0.8571,
+      "Test_ROC_OvR": 0.9721
+    },
+    {
+      "Model": "KNN",
+      "CV_Macro_F1": 0.8311,
+      "CV_ROC_OvR": 0.9617,
+      "Test_Acc": 0.8944,
+      "Test_Macro_F1": 0.7814,
+      "Test_Weighted_F1": 0.8882,
+      "Pathological_Recall": 0.6857,
+      "Test_ROC_OvR": 0.9632
+    },
+    {
+      "Model": "LogisticRegression",
+      "CV_Macro_F1": 0.7778,
+      "CV_ROC_OvR": 0.9626,
+      "Test_Acc": 0.8545,
+      "Test_Macro_F1": 0.7793,
+      "Test_Weighted_F1": 0.8679,
+      "Pathological_Recall": 0.8571,
+      "Test_ROC_OvR": 0.9593
+    },
+    {
+      "Model": "GaussianNB",
+      "CV_Macro_F1": 0.7312,
+      "CV_ROC_OvR": 0.9102,
+      "Test_Acc": 0.8192,
+      "Test_Macro_F1": 0.673,
+      "Test_Weighted_F1": 0.8329,
+      "Pathological_Recall": 0.4571,
+      "Test_ROC_OvR": 0.877
+    }
+  ],
+  "top_features": {
+    "abnormal_short_term_variability": 0.1434,
+    "percentage_of_time_with_abnormal_long_term_variability": 0.0784,
+    "accelerations": 0.0762,
+    "histogram_mean": 0.0329,
+    "uterine_contractions": 0.0287,
+    "histogram_mode": 0.0103,
+    "mean_value_of_short_term_variability": 0.0087,
+    "histogram_median": 0.0086,
+    "histogram_number_of_peaks": 0.0074,
+    "histogram_min": 0.0017
+  },
+  "input_features": [
+    {
+      "name": "baseline_value",
+      "type": "float",
+      "min": 106.0,
+      "median": 133.0,
+      "max": 160.0
+    },
+    {
+      "name": "accelerations",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0016299929327119789,
+      "max": 0.01928374655647383
+    },
+    {
+      "name": "fetal_movement",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.48063380281690143
+    },
+    {
+      "name": "uterine_contractions",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.004481794123702539,
+      "max": 0.014925373134328358
+    },
+    {
+      "name": "light_decelerations",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.015384615384615385
+    },
+    {
+      "name": "severe_decelerations",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0013531799729364006
+    },
+    {
+      "name": "prolongued_decelerations",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0053475935828877
+    },
+    {
+      "name": "abnormal_short_term_variability",
+      "type": "float",
+      "min": 12.0,
+      "median": 49.0,
+      "max": 87.0
+    },
+    {
+      "name": "mean_value_of_short_term_variability",
+      "type": "float",
+      "min": 0.2,
+      "median": 1.2,
+      "max": 7.0
+    },
+    {
+      "name": "percentage_of_time_with_abnormal_long_term_variability",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 91.0
+    },
+    {
+      "name": "mean_value_of_long_term_variability",
+      "type": "float",
+      "min": 0.0,
+      "median": 7.4,
+      "max": 50.7
+    },
+    {
+      "name": "histogram_width",
+      "type": "float",
+      "min": 3.0,
+      "median": 67.5,
+      "max": 180.0
+    },
+    {
+      "name": "histogram_min",
+      "type": "float",
+      "min": 50.0,
+      "median": 93.0,
+      "max": 159.0
+    },
+    {
+      "name": "histogram_max",
+      "type": "float",
+      "min": 122.0,
+      "median": 162.0,
+      "max": 238.0
+    },
+    {
+      "name": "histogram_number_of_peaks",
+      "type": "float",
+      "min": 0.0,
+      "median": 3.0,
+      "max": 18.0
+    },
+    {
+      "name": "histogram_number_of_zeroes",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 10.0
+    },
+    {
+      "name": "histogram_mode",
+      "type": "float",
+      "min": 60.0,
+      "median": 139.0,
+      "max": 187.0
+    },
+    {
+      "name": "histogram_mean",
+      "type": "float",
+      "min": 73.0,
+      "median": 136.0,
+      "max": 182.0
+    },
+    {
+      "name": "histogram_median",
+      "type": "float",
+      "min": 77.0,
+      "median": 139.0,
+      "max": 186.0
+    },
+    {
+      "name": "histogram_variance",
+      "type": "float",
+      "min": 0.0,
+      "median": 7.0,
+      "max": 269.0
+    },
+    {
+      "name": "histogram_tendency",
+      "type": "float",
+      "min": -1.0,
+      "median": 0.0,
+      "max": 1.0
+    }
+  ],
+  "sample_input": {
+    "baseline_value": 132.0,
+    "accelerations": 0.005050505050505051,
+    "fetal_movement": 0.0,
+    "uterine_contractions": 0.0016835016835016834,
+    "light_decelerations": 0.0025252525252525255,
+    "severe_decelerations": 0.0,
+    "prolongued_decelerations": 0.0,
+    "abnormal_short_term_variability": 25.0,
+    "mean_value_of_short_term_variability": 1.5,
+    "percentage_of_time_with_abnormal_long_term_variability": 0.0,
+    "mean_value_of_long_term_variability": 11.0,
+    "histogram_width": 92.0,
+    "histogram_min": 76.0,
+    "histogram_max": 168.0,
+    "histogram_number_of_peaks": 4.0,
+    "histogram_number_of_zeroes": 2.0,
+    "histogram_mode": 141.0,
+    "histogram_mean": 138.0,
+    "histogram_median": 140.0,
+    "histogram_variance": 16.0,
+    "histogram_tendency": 1.0
+  },
+  "sample_prediction": {
+    "predicted_label": "Normal",
+    "probabilities": {
+      "Normal": 0.9998,
+      "Suspect": 0.0002,
+      "Pathological": 0.0
+    },
+    "actual_label": "Normal"
+  }
+}

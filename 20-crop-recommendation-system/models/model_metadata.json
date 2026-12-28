@@ -1,0 +1,179 @@
+{
+  "project_slug": "20-crop-recommendation-system",
+  "title": "Precision Agriculture Crop Recommendation",
+  "domain": "Agriculture / AgTech",
+  "task_type": "Multiclass Classification (22 crops)",
+  "dataset_source": "Precision Agriculture Soil & Climate Dataset (crop_recommendation.csv)",
+  "dataset_files": [
+    "crop_recommendation.csv"
+  ],
+  "rows_raw": 2200,
+  "cols_raw": 8,
+  "rows_clean": 2200,
+  "target_column": "label",
+  "target_description": "22 crop species (100 samples each, balanced)",
+  "class_names": [
+    "apple",
+    "banana",
+    "blackgram",
+    "chickpea",
+    "coconut",
+    "coffee",
+    "cotton",
+    "grapes",
+    "jute",
+    "kidneybeans",
+    "lentil",
+    "maize",
+    "mango",
+    "mothbeans",
+    "mungbean",
+    "muskmelon",
+    "orange",
+    "papaya",
+    "pigeonpeas",
+    "pomegranate",
+    "rice",
+    "watermelon"
+  ],
+  "best_model": "GaussianNB",
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "Accuracy": 0.9954545454545455,
+    "Macro_F1": 0.9954431533378901,
+    "Misclassified_of_440": 2
+  },
+  "model_comparison": [
+    {
+      "Model": "GaussianNB",
+      "CV_Acc": 0.9949,
+      "CV_Macro_F1": 0.9949,
+      "Test_Acc": 0.9955,
+      "Test_Macro_F1": 0.9954
+    },
+    {
+      "Model": "RandomForest",
+      "CV_Acc": 0.9938,
+      "CV_Macro_F1": 0.9937,
+      "Test_Acc": 0.9955,
+      "Test_Macro_F1": 0.9955
+    },
+    {
+      "Model": "LightGBM",
+      "CV_Acc": 0.9926,
+      "CV_Macro_F1": 0.9926,
+      "Test_Acc": 0.9886,
+      "Test_Macro_F1": 0.9886
+    },
+    {
+      "Model": "ExtraTrees",
+      "CV_Acc": 0.9926,
+      "CV_Macro_F1": 0.9926,
+      "Test_Acc": 0.9955,
+      "Test_Macro_F1": 0.9955
+    },
+    {
+      "Model": "XGBoost",
+      "CV_Acc": 0.9909,
+      "CV_Macro_F1": 0.9909,
+      "Test_Acc": 0.9886,
+      "Test_Macro_F1": 0.9883
+    },
+    {
+      "Model": "DecisionTree",
+      "CV_Acc": 0.9841,
+      "CV_Macro_F1": 0.9841,
+      "Test_Acc": 0.9818,
+      "Test_Macro_F1": 0.9817
+    },
+    {
+      "Model": "SVC (RBF)",
+      "CV_Acc": 0.9812,
+      "CV_Macro_F1": 0.981,
+      "Test_Acc": 0.9909,
+      "Test_Macro_F1": 0.9909
+    },
+    {
+      "Model": "LogisticRegression",
+      "CV_Acc": 0.9727,
+      "CV_Macro_F1": 0.9724,
+      "Test_Acc": 0.975,
+      "Test_Macro_F1": 0.9749
+    },
+    {
+      "Model": "KNN",
+      "CV_Acc": 0.9682,
+      "CV_Macro_F1": 0.968,
+      "Test_Acc": 0.9818,
+      "Test_Macro_F1": 0.9816
+    }
+  ],
+  "input_features": [
+    {
+      "name": "N",
+      "type": "float",
+      "min": 0.0,
+      "median": 37.0,
+      "max": 140.0
+    },
+    {
+      "name": "P",
+      "type": "float",
+      "min": 5.0,
+      "median": 51.0,
+      "max": 145.0
+    },
+    {
+      "name": "K",
+      "type": "float",
+      "min": 5.0,
+      "median": 32.0,
+      "max": 205.0
+    },
+    {
+      "name": "temperature",
+      "type": "float",
+      "min": 8.825674745,
+      "median": 25.5986932,
+      "max": 43.67549305
+    },
+    {
+      "name": "humidity",
+      "type": "float",
+      "min": 14.25803981,
+      "median": 80.473145665,
+      "max": 99.98187601
+    },
+    {
+      "name": "ph",
+      "type": "float",
+      "min": 3.504752314,
+      "median": 6.42504527,
+      "max": 9.93509073
+    },
+    {
+      "name": "rainfall",
+      "type": "float",
+      "min": 20.21126747,
+      "median": 94.86762427,
+      "max": 298.5601175
+    }
+  ],
+  "sample_input": {
+    "N": 13.0,
+    "P": 23.0,
+    "K": 6.0,
+    "temperature": 23.96,
+    "humidity": 90.26,
+    "ph": 7.37,
+    "rainfall": 102.7
+  },
+  "sample_prediction": {
+    "top_3_crops": {
+      "orange": 1.0,
+      "mothbeans": 0.0,
+      "pigeonpeas": 0.0
+    },
+    "actual_crop": "orange"
+  }
+}

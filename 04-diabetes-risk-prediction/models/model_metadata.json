@@ -1,0 +1,317 @@
+{
+  "project_slug": "04-diabetes-risk-prediction",
+  "title": "Diabetes Risk Prediction",
+  "domain": "Healthcare / Endocrinology",
+  "task_type": "Binary Classification",
+  "dataset_source": "Pima Indians Diabetes Database (NIDDK / Plotly Public Mirror)",
+  "dataset_files": [
+    "diabetes.csv"
+  ],
+  "rows_raw": 768,
+  "cols_raw": 9,
+  "rows_clean": 768,
+  "target_column": "Outcome",
+  "target_description": "0 = No Diabetes, 1 = Diabetes Positive (34.9% prevalence)",
+  "predictor_module": "predict.py",
+  "best_model": "RandomForest (Tuned)",
+  "optimal_threshold": 0.315,
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "Accuracy": 0.7272727272727273,
+    "Precision": 0.5681818181818182,
+    "Recall": 0.9259259259259259,
+    "F1": 0.704225352112676,
+    "ROC_AUC": 0.8142592592592593,
+    "PR_AUC": 0.673100753969598,
+    "CV_ROC_AUC": 0.844577796234773
+  },
+  "ablation_study": [
+    {
+      "Model": "LogisticRegression",
+      "Features": "Raw (8)",
+      "CV_ROC_AUC": 0.8455,
+      "Test_ROC_AUC": 0.8126
+    },
+    {
+      "Model": "LogisticRegression",
+      "Features": "Engineered (15)",
+      "CV_ROC_AUC": 0.8412,
+      "Test_ROC_AUC": 0.8143
+    },
+    {
+      "Model": "RandomForest",
+      "Features": "Raw (8)",
+      "CV_ROC_AUC": 0.837,
+      "Test_ROC_AUC": 0.8219
+    },
+    {
+      "Model": "RandomForest",
+      "Features": "Engineered (15)",
+      "CV_ROC_AUC": 0.8404,
+      "Test_ROC_AUC": 0.8202
+    }
+  ],
+  "model_comparison": [
+    {
+      "Model": "ExtraTrees",
+      "CV_ROC_AUC": 0.8474,
+      "CV_ROC_Std": 0.0369,
+      "CV_F1": 0.683,
+      "Test_Acc": 0.7338,
+      "Test_Prec": 0.6,
+      "Test_Recall": 0.7222,
+      "Test_F1": 0.6555,
+      "Test_ROC_AUC": 0.8213
+    },
+    {
+      "Model": "LogisticRegression",
+      "CV_ROC_AUC": 0.8412,
+      "CV_ROC_Std": 0.0228,
+      "CV_F1": 0.6648,
+      "Test_Acc": 0.7273,
+      "Test_Prec": 0.5909,
+      "Test_Recall": 0.7222,
+      "Test_F1": 0.65,
+      "Test_ROC_AUC": 0.8143
+    },
+    {
+      "Model": "SMOTE + RandomForest",
+      "CV_ROC_AUC": 0.8403,
+      "CV_ROC_Std": 0.0392,
+      "CV_F1": 0.7012,
+      "Test_Acc": 0.7143,
+      "Test_Prec": 0.5694,
+      "Test_Recall": 0.7593,
+      "Test_F1": 0.6508,
+      "Test_ROC_AUC": 0.8126
+    },
+    {
+      "Model": "RandomForest",
+      "CV_ROC_AUC": 0.8401,
+      "CV_ROC_Std": 0.0383,
+      "CV_F1": 0.6839,
+      "Test_Acc": 0.7208,
+      "Test_Prec": 0.5846,
+      "Test_Recall": 0.7037,
+      "Test_F1": 0.6387,
+      "Test_ROC_AUC": 0.8219
+    },
+    {
+      "Model": "SMOTE + LogReg",
+      "CV_ROC_AUC": 0.838,
+      "CV_ROC_Std": 0.0227,
+      "CV_F1": 0.6738,
+      "Test_Acc": 0.7208,
+      "Test_Prec": 0.5846,
+      "Test_Recall": 0.7037,
+      "Test_F1": 0.6387,
+      "Test_ROC_AUC": 0.8081
+    },
+    {
+      "Model": "GradientBoosting",
+      "CV_ROC_AUC": 0.8375,
+      "CV_ROC_Std": 0.0272,
+      "CV_F1": 0.6286,
+      "Test_Acc": 0.7078,
+      "Test_Prec": 0.5882,
+      "Test_Recall": 0.5556,
+      "Test_F1": 0.5714,
+      "Test_ROC_AUC": 0.8124
+    },
+    {
+      "Model": "SVC (RBF)",
+      "CV_ROC_AUC": 0.8341,
+      "CV_ROC_Std": 0.0337,
+      "CV_F1": 0.672,
+      "Test_Acc": 0.7597,
+      "Test_Prec": 0.6232,
+      "Test_Recall": 0.7963,
+      "Test_F1": 0.6992,
+      "Test_ROC_AUC": 0.8036
+    },
+    {
+      "Model": "XGBoost",
+      "CV_ROC_AUC": 0.8325,
+      "CV_ROC_Std": 0.0341,
+      "CV_F1": 0.687,
+      "Test_Acc": 0.7143,
+      "Test_Prec": 0.5735,
+      "Test_Recall": 0.7222,
+      "Test_F1": 0.6393,
+      "Test_ROC_AUC": 0.8181
+    },
+    {
+      "Model": "LightGBM",
+      "CV_ROC_AUC": 0.8275,
+      "CV_ROC_Std": 0.0343,
+      "CV_F1": 0.6694,
+      "Test_Acc": 0.7208,
+      "Test_Prec": 0.5873,
+      "Test_Recall": 0.6852,
+      "Test_F1": 0.6325,
+      "Test_ROC_AUC": 0.8161
+    },
+    {
+      "Model": "GaussianNB",
+      "CV_ROC_AUC": 0.826,
+      "CV_ROC_Std": 0.0308,
+      "CV_F1": 0.634,
+      "Test_Acc": 0.7013,
+      "Test_Prec": 0.569,
+      "Test_Recall": 0.6111,
+      "Test_F1": 0.5893,
+      "Test_ROC_AUC": 0.7716
+    },
+    {
+      "Model": "KNN",
+      "CV_ROC_AUC": 0.8053,
+      "CV_ROC_Std": 0.0377,
+      "CV_F1": 0.5994,
+      "Test_Acc": 0.7208,
+      "Test_Prec": 0.6122,
+      "Test_Recall": 0.5556,
+      "Test_F1": 0.5825,
+      "Test_ROC_AUC": 0.7806
+    },
+    {
+      "Model": "DecisionTree",
+      "CV_ROC_AUC": 0.7982,
+      "CV_ROC_Std": 0.0461,
+      "CV_F1": 0.6516,
+      "Test_Acc": 0.7143,
+      "Test_Prec": 0.561,
+      "Test_Recall": 0.8519,
+      "Test_F1": 0.6765,
+      "Test_ROC_AUC": 0.8209
+    }
+  ],
+  "engineered_features": [
+    "insulin_missing = (Insulin == 0)",
+    "skin_missing = (SkinThickness == 0)",
+    "glucose_bmi_product = Glucose * BMI / 1000",
+    "age_glucose_index = Age * Glucose / 1000",
+    "insulin_to_glucose = Insulin / (Glucose + 1)",
+    "bmi_bp_ratio = BMI / (BloodPressure + 1)",
+    "pregnancies_per_age = Pregnancies / max(Age - 14, 1)"
+  ],
+  "top_features": {
+    "age_glucose_index": 0.0268,
+    "glucose_bmi_product": 0.0186,
+    "Age": 0.0036,
+    "BMI": 0.0024,
+    "Pregnancies": 0.0013,
+    "Glucose": 0.0008,
+    "DiabetesPedigreeFunction": 0.0002,
+    "insulin_missing": -0.0004,
+    "skin_missing": -0.0006,
+    "SkinThickness": -0.0007
+  },
+  "input_features": [
+    {
+      "name": "Pregnancies",
+      "type": "float",
+      "min": 0.0,
+      "median": 3.0,
+      "max": 17.0
+    },
+    {
+      "name": "Glucose",
+      "type": "float",
+      "min": 44.0,
+      "median": 117.0,
+      "max": 199.0
+    },
+    {
+      "name": "BloodPressure",
+      "type": "float",
+      "min": 24.0,
+      "median": 72.0,
+      "max": 122.0
+    },
+    {
+      "name": "SkinThickness",
+      "type": "float",
+      "min": 7.0,
+      "median": 29.0,
+      "max": 99.0
+    },
+    {
+      "name": "Insulin",
+      "type": "float",
+      "min": 14.0,
+      "median": 125.0,
+      "max": 846.0
+    },
+    {
+      "name": "BMI",
+      "type": "float",
+      "min": 18.2,
+      "median": 32.3,
+      "max": 67.1
+    },
+    {
+      "name": "DiabetesPedigreeFunction",
+      "type": "float",
+      "min": 0.078,
+      "median": 0.3725,
+      "max": 2.42
+    },
+    {
+      "name": "Age",
+      "type": "float",
+      "min": 21.0,
+      "median": 29.0,
+      "max": 81.0
+    }
+  ],
+  "model_columns": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age",
+    "insulin_missing",
+    "skin_missing",
+    "glucose_bmi_product",
+    "age_glucose_index",
+    "insulin_to_glucose",
+    "bmi_bp_ratio",
+    "pregnancies_per_age"
+  ],
+  "sample_input": {
+    "Pregnancies": 7.0,
+    "Glucose": 159.0,
+    "BloodPressure": 64.0,
+    "SkinThickness": null,
+    "Insulin": null,
+    "BMI": 27.4,
+    "DiabetesPedigreeFunction": 0.294,
+    "Age": 40.0,
+    "insulin_missing": 1.0,
+    "skin_missing": 1.0,
+    "glucose_bmi_product": 4.356599999999999,
+    "age_glucose_index": 6.36,
+    "insulin_to_glucose": null,
+    "bmi_bp_ratio": 0.42153846153846153,
+    "pregnancies_per_age": 0.2692307692307692
+  },
+  "sample_raw_input": {
+    "Pregnancies": 7.0,
+    "Glucose": 159.0,
+    "BloodPressure": 64.0,
+    "SkinThickness": 0.0,
+    "Insulin": 0.0,
+    "BMI": 27.4,
+    "DiabetesPedigreeFunction": 0.294,
+    "Age": 40.0
+  },
+  "sample_prediction": {
+    "probability_diabetes": 0.7088,
+    "predicted_class": 1,
+    "threshold": 0.315,
+    "actual_class": 0
+  }
+}

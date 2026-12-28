@@ -1,0 +1,417 @@
+{
+  "project_slug": "12-employee-attrition-prediction",
+  "title": "Employee Attrition Prediction",
+  "domain": "HR / People Analytics",
+  "task_type": "Imbalanced Binary Classification",
+  "dataset_source": "IBM HR Analytics Employee Attrition & Performance",
+  "dataset_files": [
+    "emp_attrition.csv"
+  ],
+  "rows_raw": 1470,
+  "cols_raw": 35,
+  "rows_clean": 1470,
+  "target_column": "left_company",
+  "target_description": "0 = Retained, 1 = Voluntary/Involuntary Attrition (16.1%)",
+  "best_model": "LogisticRegression (Tuned)",
+  "optimal_threshold": 0.58,
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "ROC_AUC": 0.8123869411663364,
+    "PR_AUC": 0.588196777147151,
+    "F1": 0.5454545454545454,
+    "Precision": 0.47619047619047616,
+    "Recall": 0.6382978723404256,
+    "CV_ROC_AUC": 0.831870602903197
+  },
+  "model_comparison": [
+    {
+      "Model": "SMOTE + LogReg",
+      "CV_ROC_AUC": 0.8335,
+      "CV_PR_AUC": 0.6163,
+      "Test_ROC_AUC": 0.8049,
+      "Test_PR_AUC": 0.5666,
+      "Test_F1": 0.4921,
+      "Test_Recall": 0.6596
+    },
+    {
+      "Model": "LogisticRegression",
+      "CV_ROC_AUC": 0.8316,
+      "CV_PR_AUC": 0.6242,
+      "Test_ROC_AUC": 0.8104,
+      "Test_PR_AUC": 0.5802,
+      "Test_F1": 0.4662,
+      "Test_Recall": 0.6596
+    },
+    {
+      "Model": "LogisticReg (L1)",
+      "CV_ROC_AUC": 0.8297,
+      "CV_PR_AUC": 0.6245,
+      "Test_ROC_AUC": 0.8073,
+      "Test_PR_AUC": 0.5882,
+      "Test_F1": 0.512,
+      "Test_Recall": 0.6809
+    },
+    {
+      "Model": "GradientBoosting",
+      "CV_ROC_AUC": 0.8127,
+      "CV_PR_AUC": 0.5829,
+      "Test_ROC_AUC": 0.8033,
+      "Test_PR_AUC": 0.4703,
+      "Test_F1": 0.2951,
+      "Test_Recall": 0.1915
+    },
+    {
+      "Model": "LightGBM",
+      "CV_ROC_AUC": 0.8099,
+      "CV_PR_AUC": 0.5752,
+      "Test_ROC_AUC": 0.7899,
+      "Test_PR_AUC": 0.526,
+      "Test_F1": 0.5098,
+      "Test_Recall": 0.5532
+    },
+    {
+      "Model": "SVC (RBF)",
+      "CV_ROC_AUC": 0.8091,
+      "CV_PR_AUC": 0.5716,
+      "Test_ROC_AUC": 0.7973,
+      "Test_PR_AUC": 0.5483,
+      "Test_F1": 0.5347,
+      "Test_Recall": 0.5745
+    },
+    {
+      "Model": "XGBoost",
+      "CV_ROC_AUC": 0.7926,
+      "CV_PR_AUC": 0.572,
+      "Test_ROC_AUC": 0.7686,
+      "Test_PR_AUC": 0.4754,
+      "Test_F1": 0.4571,
+      "Test_Recall": 0.5106
+    },
+    {
+      "Model": "RandomForest",
+      "CV_ROC_AUC": 0.7893,
+      "CV_PR_AUC": 0.5426,
+      "Test_ROC_AUC": 0.7921,
+      "Test_PR_AUC": 0.4657,
+      "Test_F1": 0.2857,
+      "Test_Recall": 0.2128
+    },
+    {
+      "Model": "ExtraTrees",
+      "CV_ROC_AUC": 0.7822,
+      "CV_PR_AUC": 0.503,
+      "Test_ROC_AUC": 0.7892,
+      "Test_PR_AUC": 0.526,
+      "Test_F1": 0.3947,
+      "Test_Recall": 0.3191
+    },
+    {
+      "Model": "GaussianNB",
+      "CV_ROC_AUC": 0.7628,
+      "CV_PR_AUC": 0.4152,
+      "Test_ROC_AUC": 0.7032,
+      "Test_PR_AUC": 0.3193,
+      "Test_F1": 0.3735,
+      "Test_Recall": 0.6596
+    },
+    {
+      "Model": "KNN",
+      "CV_ROC_AUC": 0.7266,
+      "CV_PR_AUC": 0.4531,
+      "Test_ROC_AUC": 0.6579,
+      "Test_PR_AUC": 0.3227,
+      "Test_F1": 0.1176,
+      "Test_Recall": 0.0638
+    }
+  ],
+  "top_features": {
+    "OverTime": 0.1064,
+    "YearsSinceLastPromotion": 0.0267,
+    "NumCompaniesWorked": 0.0257,
+    "MaritalStatus": 0.0189,
+    "JobSatisfaction": 0.0187,
+    "BusinessTravel": 0.0177,
+    "JobInvolvement": 0.0127,
+    "EnvironmentSatisfaction": 0.0125,
+    "TrainingTimesLastYear": 0.012,
+    "StockOptionLevel": 0.0111
+  },
+  "input_features": [
+    {
+      "name": "Age",
+      "type": "int",
+      "min": 18.0,
+      "median": 36.0,
+      "max": 60.0
+    },
+    {
+      "name": "BusinessTravel",
+      "type": "category",
+      "categories": [
+        "Non-Travel",
+        "Travel_Frequently",
+        "Travel_Rarely"
+      ],
+      "default": "Travel_Rarely"
+    },
+    {
+      "name": "DailyRate",
+      "type": "int",
+      "min": 102.0,
+      "median": 802.0,
+      "max": 1499.0
+    },
+    {
+      "name": "Department",
+      "type": "category",
+      "categories": [
+        "Human Resources",
+        "Research & Development",
+        "Sales"
+      ],
+      "default": "Research & Development"
+    },
+    {
+      "name": "DistanceFromHome",
+      "type": "int",
+      "min": 1.0,
+      "median": 7.0,
+      "max": 29.0
+    },
+    {
+      "name": "Education",
+      "type": "int",
+      "min": 1.0,
+      "median": 3.0,
+      "max": 5.0
+    },
+    {
+      "name": "EducationField",
+      "type": "category",
+      "categories": [
+        "Human Resources",
+        "Life Sciences",
+        "Marketing",
+        "Medical",
+        "Other",
+        "Technical Degree"
+      ],
+      "default": "Life Sciences"
+    },
+    {
+      "name": "EnvironmentSatisfaction",
+      "type": "int",
+      "min": 1.0,
+      "median": 3.0,
+      "max": 4.0
+    },
+    {
+      "name": "Gender",
+      "type": "category",
+      "categories": [
+        "Female",
+        "Male"
+      ],
+      "default": "Male"
+    },
+    {
+      "name": "HourlyRate",
+      "type": "int",
+      "min": 30.0,
+      "median": 66.0,
+      "max": 100.0
+    },
+    {
+      "name": "JobInvolvement",
+      "type": "int",
+      "min": 1.0,
+      "median": 3.0,
+      "max": 4.0
+    },
+    {
+      "name": "JobLevel",
+      "type": "int",
+      "min": 1.0,
+      "median": 2.0,
+      "max": 5.0
+    },
+    {
+      "name": "JobRole",
+      "type": "category",
+      "categories": [
+        "Healthcare Representative",
+        "Human Resources",
+        "Laboratory Technician",
+        "Manager",
+        "Manufacturing Director",
+        "Research Director",
+        "Research Scientist",
+        "Sales Executive",
+        "Sales Representative"
+      ],
+      "default": "Sales Executive"
+    },
+    {
+      "name": "JobSatisfaction",
+      "type": "int",
+      "min": 1.0,
+      "median": 3.0,
+      "max": 4.0
+    },
+    {
+      "name": "MaritalStatus",
+      "type": "category",
+      "categories": [
+        "Divorced",
+        "Married",
+        "Single"
+      ],
+      "default": "Married"
+    },
+    {
+      "name": "MonthlyIncome",
+      "type": "int",
+      "min": 1009.0,
+      "median": 4919.0,
+      "max": 19999.0
+    },
+    {
+      "name": "MonthlyRate",
+      "type": "int",
+      "min": 2094.0,
+      "median": 14235.5,
+      "max": 26999.0
+    },
+    {
+      "name": "NumCompaniesWorked",
+      "type": "int",
+      "min": 0.0,
+      "median": 2.0,
+      "max": 9.0
+    },
+    {
+      "name": "OverTime",
+      "type": "category",
+      "categories": [
+        "No",
+        "Yes"
+      ],
+      "default": "No"
+    },
+    {
+      "name": "PercentSalaryHike",
+      "type": "int",
+      "min": 11.0,
+      "median": 14.0,
+      "max": 25.0
+    },
+    {
+      "name": "PerformanceRating",
+      "type": "int",
+      "min": 3.0,
+      "median": 3.0,
+      "max": 4.0
+    },
+    {
+      "name": "RelationshipSatisfaction",
+      "type": "int",
+      "min": 1.0,
+      "median": 3.0,
+      "max": 4.0
+    },
+    {
+      "name": "StockOptionLevel",
+      "type": "int",
+      "min": 0.0,
+      "median": 1.0,
+      "max": 3.0
+    },
+    {
+      "name": "TotalWorkingYears",
+      "type": "int",
+      "min": 0.0,
+      "median": 10.0,
+      "max": 40.0
+    },
+    {
+      "name": "TrainingTimesLastYear",
+      "type": "int",
+      "min": 0.0,
+      "median": 3.0,
+      "max": 6.0
+    },
+    {
+      "name": "WorkLifeBalance",
+      "type": "int",
+      "min": 1.0,
+      "median": 3.0,
+      "max": 4.0
+    },
+    {
+      "name": "YearsAtCompany",
+      "type": "int",
+      "min": 0.0,
+      "median": 5.0,
+      "max": 40.0
+    },
+    {
+      "name": "YearsInCurrentRole",
+      "type": "int",
+      "min": 0.0,
+      "median": 3.0,
+      "max": 18.0
+    },
+    {
+      "name": "YearsSinceLastPromotion",
+      "type": "int",
+      "min": 0.0,
+      "median": 1.0,
+      "max": 15.0
+    },
+    {
+      "name": "YearsWithCurrManager",
+      "type": "int",
+      "min": 0.0,
+      "median": 3.0,
+      "max": 17.0
+    }
+  ],
+  "sample_input": {
+    "Age": 24,
+    "BusinessTravel": "Non-Travel",
+    "DailyRate": 830,
+    "Department": "Sales",
+    "DistanceFromHome": 13,
+    "Education": 2,
+    "EducationField": "Life Sciences",
+    "EnvironmentSatisfaction": 4,
+    "Gender": "Female",
+    "HourlyRate": 78,
+    "JobInvolvement": 3,
+    "JobLevel": 1,
+    "JobRole": "Sales Representative",
+    "JobSatisfaction": 2,
+    "MaritalStatus": "Married",
+    "MonthlyIncome": 2033,
+    "MonthlyRate": 7103,
+    "NumCompaniesWorked": 1,
+    "OverTime": "No",
+    "PercentSalaryHike": 13,
+    "PerformanceRating": 3,
+    "RelationshipSatisfaction": 3,
+    "StockOptionLevel": 1,
+    "TotalWorkingYears": 1,
+    "TrainingTimesLastYear": 2,
+    "WorkLifeBalance": 3,
+    "YearsAtCompany": 1,
+    "YearsInCurrentRole": 0,
+    "YearsSinceLastPromotion": 0,
+    "YearsWithCurrManager": 0
+  },
+  "sample_prediction": {
+    "probability_attrition": 0.3683,
+    "predicted_class": 0,
+    "threshold": 0.58,
+    "actual_class": 0
+  }
+}

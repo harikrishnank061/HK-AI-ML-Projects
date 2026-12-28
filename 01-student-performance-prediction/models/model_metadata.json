@@ -1,0 +1,446 @@
+{
+  "project_slug": "01-student-performance-prediction",
+  "title": "Student Performance Prediction",
+  "domain": "Education",
+  "task_type": "Regression",
+  "dataset_source": "UCI Machine Learning Repository \u2014 Student Performance (Cortez & Silva, 2008)",
+  "dataset_files": [
+    "student-mat.csv",
+    "student-por.csv"
+  ],
+  "rows_raw": 1044,
+  "cols_raw": 34,
+  "rows_clean": 1044,
+  "target_column": "G3",
+  "target_description": "Final period grade on a 0\u201320 integer scale",
+  "best_model": "LightGBM (Tuned)",
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "RMSE": 1.383249274409052,
+    "MAE": 0.9322928671719203,
+    "R2": 0.8749464514055039,
+    "CV_RMSE": 1.4292756117738659,
+    "Early_Warning_Best_R2": 0.2382716782727181
+  },
+  "model_comparison": [
+    {
+      "Model": "GradientBoosting",
+      "CV_RMSE": 1.4048,
+      "CV_RMSE_Std": 0.1447,
+      "CV_R2": 0.8658,
+      "Test_RMSE": 1.5186,
+      "Test_MAE": 0.9716,
+      "Test_R2": 0.8493
+    },
+    {
+      "Model": "LightGBM",
+      "CV_RMSE": 1.431,
+      "CV_RMSE_Std": 0.1475,
+      "CV_R2": 0.8611,
+      "Test_RMSE": 1.5764,
+      "Test_MAE": 1.0013,
+      "Test_R2": 0.8376
+    },
+    {
+      "Model": "XGBoost",
+      "CV_RMSE": 1.4578,
+      "CV_RMSE_Std": 0.1747,
+      "CV_R2": 0.855,
+      "Test_RMSE": 1.5538,
+      "Test_MAE": 0.9879,
+      "Test_R2": 0.8422
+    },
+    {
+      "Model": "ElasticNet",
+      "CV_RMSE": 1.4933,
+      "CV_RMSE_Std": 0.1599,
+      "CV_R2": 0.8489,
+      "Test_RMSE": 1.6134,
+      "Test_MAE": 1.0074,
+      "Test_R2": 0.8299
+    },
+    {
+      "Model": "Lasso",
+      "CV_RMSE": 1.4959,
+      "CV_RMSE_Std": 0.1625,
+      "CV_R2": 0.8483,
+      "Test_RMSE": 1.6108,
+      "Test_MAE": 1.0032,
+      "Test_R2": 0.8304
+    },
+    {
+      "Model": "RandomForest",
+      "CV_RMSE": 1.4993,
+      "CV_RMSE_Std": 0.1394,
+      "CV_R2": 0.8469,
+      "Test_RMSE": 1.5634,
+      "Test_MAE": 0.9854,
+      "Test_R2": 0.8403
+    },
+    {
+      "Model": "Ridge",
+      "CV_RMSE": 1.5246,
+      "CV_RMSE_Std": 0.1504,
+      "CV_R2": 0.8423,
+      "Test_RMSE": 1.6434,
+      "Test_MAE": 1.0561,
+      "Test_R2": 0.8235
+    },
+    {
+      "Model": "LinearRegression",
+      "CV_RMSE": 1.5311,
+      "CV_RMSE_Std": 0.1489,
+      "CV_R2": 0.8409,
+      "Test_RMSE": 1.6454,
+      "Test_MAE": 1.0628,
+      "Test_R2": 0.8231
+    },
+    {
+      "Model": "ExtraTrees",
+      "CV_RMSE": 1.5483,
+      "CV_RMSE_Std": 0.1645,
+      "CV_R2": 0.8367,
+      "Test_RMSE": 1.5442,
+      "Test_MAE": 0.9906,
+      "Test_R2": 0.8442
+    },
+    {
+      "Model": "SVR (RBF)",
+      "CV_RMSE": 1.6035,
+      "CV_RMSE_Std": 0.1484,
+      "CV_R2": 0.8259,
+      "Test_RMSE": 1.6967,
+      "Test_MAE": 1.1058,
+      "Test_R2": 0.8118
+    }
+  ],
+  "top_features": {
+    "G2": 3.1864,
+    "absences": 0.4772,
+    "subject": 0.1586,
+    "G1": 0.1243,
+    "age": 0.0475,
+    "famrel": 0.0341,
+    "activities": 0.0126,
+    "traveltime": 0.0104,
+    "studytime": 0.0061,
+    "reason": 0.006
+  },
+  "input_features": [
+    {
+      "name": "school",
+      "type": "category",
+      "categories": [
+        "GP",
+        "MS"
+      ],
+      "default": "GP"
+    },
+    {
+      "name": "sex",
+      "type": "category",
+      "categories": [
+        "F",
+        "M"
+      ],
+      "default": "F"
+    },
+    {
+      "name": "age",
+      "type": "int",
+      "min": 15.0,
+      "median": 17.0,
+      "max": 22.0
+    },
+    {
+      "name": "address",
+      "type": "category",
+      "categories": [
+        "R",
+        "U"
+      ],
+      "default": "U"
+    },
+    {
+      "name": "famsize",
+      "type": "category",
+      "categories": [
+        "GT3",
+        "LE3"
+      ],
+      "default": "GT3"
+    },
+    {
+      "name": "Pstatus",
+      "type": "category",
+      "categories": [
+        "A",
+        "T"
+      ],
+      "default": "T"
+    },
+    {
+      "name": "Medu",
+      "type": "int",
+      "min": 0.0,
+      "median": 3.0,
+      "max": 4.0
+    },
+    {
+      "name": "Fedu",
+      "type": "int",
+      "min": 0.0,
+      "median": 2.0,
+      "max": 4.0
+    },
+    {
+      "name": "Mjob",
+      "type": "category",
+      "categories": [
+        "at_home",
+        "health",
+        "other",
+        "services",
+        "teacher"
+      ],
+      "default": "other"
+    },
+    {
+      "name": "Fjob",
+      "type": "category",
+      "categories": [
+        "at_home",
+        "health",
+        "other",
+        "services",
+        "teacher"
+      ],
+      "default": "other"
+    },
+    {
+      "name": "reason",
+      "type": "category",
+      "categories": [
+        "course",
+        "home",
+        "other",
+        "reputation"
+      ],
+      "default": "course"
+    },
+    {
+      "name": "guardian",
+      "type": "category",
+      "categories": [
+        "father",
+        "mother",
+        "other"
+      ],
+      "default": "mother"
+    },
+    {
+      "name": "traveltime",
+      "type": "int",
+      "min": 1.0,
+      "median": 1.0,
+      "max": 4.0
+    },
+    {
+      "name": "studytime",
+      "type": "int",
+      "min": 1.0,
+      "median": 2.0,
+      "max": 4.0
+    },
+    {
+      "name": "failures",
+      "type": "int",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 3.0
+    },
+    {
+      "name": "schoolsup",
+      "type": "category",
+      "categories": [
+        "no",
+        "yes"
+      ],
+      "default": "no"
+    },
+    {
+      "name": "famsup",
+      "type": "category",
+      "categories": [
+        "no",
+        "yes"
+      ],
+      "default": "yes"
+    },
+    {
+      "name": "paid",
+      "type": "category",
+      "categories": [
+        "no",
+        "yes"
+      ],
+      "default": "no"
+    },
+    {
+      "name": "activities",
+      "type": "category",
+      "categories": [
+        "no",
+        "yes"
+      ],
+      "default": "no"
+    },
+    {
+      "name": "nursery",
+      "type": "category",
+      "categories": [
+        "no",
+        "yes"
+      ],
+      "default": "yes"
+    },
+    {
+      "name": "higher",
+      "type": "category",
+      "categories": [
+        "no",
+        "yes"
+      ],
+      "default": "yes"
+    },
+    {
+      "name": "internet",
+      "type": "category",
+      "categories": [
+        "no",
+        "yes"
+      ],
+      "default": "yes"
+    },
+    {
+      "name": "romantic",
+      "type": "category",
+      "categories": [
+        "no",
+        "yes"
+      ],
+      "default": "no"
+    },
+    {
+      "name": "famrel",
+      "type": "int",
+      "min": 1.0,
+      "median": 4.0,
+      "max": 5.0
+    },
+    {
+      "name": "freetime",
+      "type": "int",
+      "min": 1.0,
+      "median": 3.0,
+      "max": 5.0
+    },
+    {
+      "name": "goout",
+      "type": "int",
+      "min": 1.0,
+      "median": 3.0,
+      "max": 5.0
+    },
+    {
+      "name": "Dalc",
+      "type": "int",
+      "min": 1.0,
+      "median": 1.0,
+      "max": 5.0
+    },
+    {
+      "name": "Walc",
+      "type": "int",
+      "min": 1.0,
+      "median": 2.0,
+      "max": 5.0
+    },
+    {
+      "name": "health",
+      "type": "int",
+      "min": 1.0,
+      "median": 4.0,
+      "max": 5.0
+    },
+    {
+      "name": "absences",
+      "type": "int",
+      "min": 0.0,
+      "median": 2.0,
+      "max": 75.0
+    },
+    {
+      "name": "G1",
+      "type": "int",
+      "min": 0.0,
+      "median": 11.0,
+      "max": 19.0
+    },
+    {
+      "name": "G2",
+      "type": "int",
+      "min": 0.0,
+      "median": 11.0,
+      "max": 19.0
+    },
+    {
+      "name": "subject",
+      "type": "category",
+      "categories": [
+        "Math",
+        "Portuguese"
+      ],
+      "default": "Portuguese"
+    }
+  ],
+  "sample_input": {
+    "school": "GP",
+    "sex": "M",
+    "age": 17,
+    "address": "U",
+    "famsize": "GT3",
+    "Pstatus": "T",
+    "Medu": 3,
+    "Fedu": 2,
+    "Mjob": "services",
+    "Fjob": "services",
+    "reason": "course",
+    "guardian": "mother",
+    "traveltime": 1,
+    "studytime": 1,
+    "failures": 3,
+    "schoolsup": "no",
+    "famsup": "yes",
+    "paid": "yes",
+    "activities": "yes",
+    "nursery": "yes",
+    "higher": "yes",
+    "internet": "yes",
+    "romantic": "no",
+    "famrel": 5,
+    "freetime": 5,
+    "goout": 5,
+    "Dalc": 2,
+    "Walc": 4,
+    "health": 5,
+    "absences": 2,
+    "G1": 8,
+    "G2": 8,
+    "subject": "Portuguese"
+  },
+  "sample_prediction": {
+    "predicted_G3": 7.67,
+    "actual_G3": 7.0
+  }
+}

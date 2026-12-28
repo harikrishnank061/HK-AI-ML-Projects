@@ -1,0 +1,184 @@
+{
+  "project_slug": "21-sms-spam-detection-nlp",
+  "title": "SMS Spam Detection (NLP + Linguistic Features)",
+  "domain": "NLP / Messaging Security",
+  "task_type": "Binary Text Classification",
+  "dataset_source": "UCI Machine Learning Repository \u2014 SMS Spam Collection",
+  "dataset_files": [
+    "SMSSpamCollection"
+  ],
+  "rows_raw": 5574,
+  "cols_raw": 2,
+  "rows_clean": 5171,
+  "target_column": "is_spam",
+  "target_description": "0 = Ham (Legitimate SMS), 1 = Spam",
+  "predictor_module": "predict.py",
+  "input_mode": "hybrid_text",
+  "best_model": "BernoulliNB",
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "Accuracy": 0.9893719806763285,
+    "Precision": 0.9838709677419355,
+    "Recall": 0.9312977099236641,
+    "F1": 0.9568627450980393,
+    "PR_AUC": 0.976666527493829,
+    "ROC_AUC": 0.9965969735864352
+  },
+  "model_comparison": [
+    {
+      "Model": "BernoulliNB",
+      "CV_F1": 0.9661,
+      "CV_PR_AUC": 0.9858,
+      "Test_Acc": 0.9894,
+      "Test_Prec": 0.9839,
+      "Test_Recall": 0.9313,
+      "Test_F1": 0.9569,
+      "Test_PR_AUC": 0.9767,
+      "Test_ROC_AUC": 0.9966
+    },
+    {
+      "Model": "LightGBM",
+      "CV_F1": 0.954,
+      "CV_PR_AUC": 0.9829,
+      "Test_Acc": 0.9913,
+      "Test_Prec": 1.0,
+      "Test_Recall": 0.9313,
+      "Test_F1": 0.9644,
+      "Test_PR_AUC": 0.9912,
+      "Test_ROC_AUC": 0.9977
+    },
+    {
+      "Model": "ExtraTrees",
+      "CV_F1": 0.9454,
+      "CV_PR_AUC": 0.9829,
+      "Test_Acc": 0.9903,
+      "Test_Prec": 1.0,
+      "Test_Recall": 0.9237,
+      "Test_F1": 0.9603,
+      "Test_PR_AUC": 0.9899,
+      "Test_ROC_AUC": 0.9978
+    },
+    {
+      "Model": "Calibrated LinearSVC",
+      "CV_F1": 0.9558,
+      "CV_PR_AUC": 0.9828,
+      "Test_Acc": 0.9894,
+      "Test_Prec": 0.9918,
+      "Test_Recall": 0.9237,
+      "Test_F1": 0.9565,
+      "Test_PR_AUC": 0.9851,
+      "Test_ROC_AUC": 0.9958
+    },
+    {
+      "Model": "RandomForest",
+      "CV_F1": 0.9417,
+      "CV_PR_AUC": 0.9826,
+      "Test_Acc": 0.9836,
+      "Test_Prec": 1.0,
+      "Test_Recall": 0.8702,
+      "Test_F1": 0.9306,
+      "Test_PR_AUC": 0.9886,
+      "Test_ROC_AUC": 0.9974
+    },
+    {
+      "Model": "MultinomialNB",
+      "CV_F1": 0.9601,
+      "CV_PR_AUC": 0.981,
+      "Test_Acc": 0.9865,
+      "Test_Prec": 0.9398,
+      "Test_Recall": 0.9542,
+      "Test_F1": 0.947,
+      "Test_PR_AUC": 0.9822,
+      "Test_ROC_AUC": 0.9948
+    },
+    {
+      "Model": "ComplementNB",
+      "CV_F1": 0.9437,
+      "CV_PR_AUC": 0.9802,
+      "Test_Acc": 0.9787,
+      "Test_Prec": 0.8865,
+      "Test_Recall": 0.9542,
+      "Test_F1": 0.9191,
+      "Test_PR_AUC": 0.9816,
+      "Test_ROC_AUC": 0.9942
+    },
+    {
+      "Model": "XGBoost",
+      "CV_F1": 0.9513,
+      "CV_PR_AUC": 0.9798,
+      "Test_Acc": 0.9913,
+      "Test_Prec": 0.9919,
+      "Test_Recall": 0.9389,
+      "Test_F1": 0.9647,
+      "Test_PR_AUC": 0.9886,
+      "Test_ROC_AUC": 0.9954
+    },
+    {
+      "Model": "LogisticRegression",
+      "CV_F1": 0.9455,
+      "CV_PR_AUC": 0.9794,
+      "Test_Acc": 0.9903,
+      "Test_Prec": 0.9764,
+      "Test_Recall": 0.9466,
+      "Test_F1": 0.9612,
+      "Test_PR_AUC": 0.9837,
+      "Test_ROC_AUC": 0.9951
+    },
+    {
+      "Model": "SGD (Log Loss)",
+      "CV_F1": 0.944,
+      "CV_PR_AUC": 0.9768,
+      "Test_Acc": 0.9903,
+      "Test_Prec": 0.9764,
+      "Test_Recall": 0.9466,
+      "Test_F1": 0.9612,
+      "Test_PR_AUC": 0.9824,
+      "Test_ROC_AUC": 0.9944
+    }
+  ],
+  "engineered_features": [
+    "Word TF-IDF (1,2)",
+    "Char-WB TF-IDF (3,5)",
+    "char_len",
+    "word_len",
+    "digit_cnt",
+    "digit_ratio",
+    "upper_cnt",
+    "upper_ratio",
+    "excl_cnt",
+    "quest_cnt",
+    "has_url",
+    "has_currency",
+    "has_phone",
+    "spam_kw_cnt"
+  ],
+  "input_features": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Hey, are we meeting at 5pm today?"
+    }
+  ],
+  "sample_input": {
+    "text": "URGENT! You have won a FREE \u00a31000 cash prize! Call 09061701461 now to claim!",
+    "char_len": 76.0,
+    "word_len": 14.0,
+    "digit_cnt": 15.0,
+    "digit_ratio": 0.19736842105263158,
+    "upper_cnt": 12.0,
+    "upper_ratio": 0.15789473684210525,
+    "excl_cnt": 3.0,
+    "quest_cnt": 0.0,
+    "has_url": 0.0,
+    "has_currency": 1.0,
+    "has_phone": 1.0,
+    "spam_kw_cnt": 7.0
+  },
+  "sample_raw_input": {
+    "text": "URGENT! You have won a FREE \u00a31000 cash prize! Call 09061701461 now to claim!"
+  },
+  "sample_prediction": {
+    "probability_spam": 1.0,
+    "label": "Spam"
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "project_slug": "13-online-shopper-purchase-intent",
+  "title": "Online Shopper Purchase Intent Prediction",
+  "domain": "E-Commerce / Web Analytics",
+  "task_type": "Imbalanced Binary Classification",
+  "dataset_source": "UCI Machine Learning Repository \u2014 Online Shoppers Purchasing Intention",
+  "dataset_files": [
+    "online_shoppers_intention.csv"
+  ],
+  "rows_raw": 12330,
+  "cols_raw": 18,
+  "rows_clean": 12205,
+  "target_column": "Revenue",
+  "target_description": "0 = No Purchase, 1 = Purchase Completed (15.5% conversion)",
+  "best_model": "LightGBM (Tuned)",
+  "optimal_threshold": 0.42,
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "ROC_AUC": 0.9383602572285128,
+    "PR_AUC": 0.7598139974240643,
+    "F1": 0.6971279373368147,
+    "Precision": 0.6953125,
+    "Recall": 0.6989528795811518,
+    "Brier_Score": 0.06764825642252985,
+    "CV_PR_AUC": 0.7556284166328673
+  },
+  "model_comparison": [
+    {
+      "Model": "XGBoost",
+      "CV_ROC_AUC": 0.9303,
+      "CV_PR_AUC": 0.7505,
+      "Test_ROC_AUC": 0.9377,
+      "Test_PR_AUC": 0.7516,
+      "Test_F1": 0.6707,
+      "Brier": 0.1015
+    },
+    {
+      "Model": "GradientBoosting",
+      "CV_ROC_AUC": 0.9305,
+      "CV_PR_AUC": 0.7489,
+      "Test_ROC_AUC": 0.9369,
+      "Test_PR_AUC": 0.7422,
+      "Test_F1": 0.6601,
+      "Brier": 0.069
+    },
+    {
+      "Model": "LightGBM",
+      "CV_ROC_AUC": 0.9286,
+      "CV_PR_AUC": 0.743,
+      "Test_ROC_AUC": 0.934,
+      "Test_PR_AUC": 0.7468,
+      "Test_F1": 0.6625,
+      "Brier": 0.0996
+    },
+    {
+      "Model": "RandomForest",
+      "CV_ROC_AUC": 0.9211,
+      "CV_PR_AUC": 0.7121,
+      "Test_ROC_AUC": 0.9248,
+      "Test_PR_AUC": 0.702,
+      "Test_F1": 0.6743,
+      "Brier": 0.0907
+    },
+    {
+      "Model": "DecisionTree",
+      "CV_ROC_AUC": 0.9168,
+      "CV_PR_AUC": 0.6974,
+      "Test_ROC_AUC": 0.9128,
+      "Test_PR_AUC": 0.6817,
+      "Test_F1": 0.6098,
+      "Brier": 0.1141
+    },
+    {
+      "Model": "LogisticRegression",
+      "CV_ROC_AUC": 0.8996,
+      "CV_PR_AUC": 0.6465,
+      "Test_ROC_AUC": 0.9099,
+      "Test_PR_AUC": 0.6625,
+      "Test_F1": 0.6204,
+      "Brier": 0.1222
+    },
+    {
+      "Model": "KNN",
+      "CV_ROC_AUC": 0.8222,
+      "CV_PR_AUC": 0.5734,
+      "Test_ROC_AUC": 0.8423,
+      "Test_PR_AUC": 0.587,
+      "Test_F1": 0.4615,
+      "Brier": 0.0936
+    },
+    {
+      "Model": "ExtraTrees",
+      "CV_ROC_AUC": 0.854,
+      "CV_PR_AUC": 0.5485,
+      "Test_ROC_AUC": 0.8625,
+      "Test_PR_AUC": 0.5418,
+      "Test_F1": 0.5424,
+      "Brier": 0.1474
+    },
+    {
+      "Model": "GaussianNB",
+      "CV_ROC_AUC": 0.6974,
+      "CV_PR_AUC": 0.2679,
+      "Test_ROC_AUC": 0.7502,
+      "Test_PR_AUC": 0.2958,
+      "Test_F1": 0.2978,
+      "Brier": 0.721
+    }
+  ],
+  "top_features": {
+    "PageValues": 0.5507,
+    "Month": 0.0496,
+    "ExitRates": 0.0268,
+    "BounceRates": 0.0158,
+    "Administrative": 0.0147,
+    "VisitorType": 0.0135,
+    "ProductRelated_Duration": 0.0105,
+    "ProductRelated": 0.0077,
+    "Administrative_Duration": 0.0053,
+    "TrafficType": 0.0008
+  },
+  "input_features": [
+    {
+      "name": "Administrative",
+      "type": "float",
+      "min": 0.0,
+      "median": 1.0,
+      "max": 27.0
+    },
+    {
+      "name": "Administrative_Duration",
+      "type": "float",
+      "min": 0.0,
+      "median": 9.0,
+      "max": 3398.75
+    },
+    {
+      "name": "Informational",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 24.0
+    },
+    {
+      "name": "Informational_Duration",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 2549.375
+    },
+    {
+      "name": "ProductRelated",
+      "type": "float",
+      "min": 0.0,
+      "median": 18.0,
+      "max": 705.0
+    },
+    {
+      "name": "ProductRelated_Duration",
+      "type": "float",
+      "min": 0.0,
+      "median": 608.9428571,
+      "max": 63973.52223
+    },
+    {
+      "name": "BounceRates",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.002898551,
+      "max": 0.2
+    },
+    {
+      "name": "ExitRates",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.025,
+      "max": 0.2
+    },
+    {
+      "name": "PageValues",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 361.7637419
+    },
+    {
+      "name": "SpecialDay",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    {
+      "name": "Month",
+      "type": "category",
+      "categories": [
+        "Aug",
+        "Dec",
+        "Feb",
+        "Jul",
+        "June",
+        "Mar",
+        "May",
+        "Nov",
+        "Oct",
+        "Sep"
+      ],
+      "default": "May"
+    },
+    {
+      "name": "OperatingSystems",
+      "type": "category",
+      "categories": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "default": "2"
+    },
+    {
+      "name": "Browser",
+      "type": "category",
+      "categories": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "default": "2"
+    },
+    {
+      "name": "Region",
+      "type": "category",
+      "categories": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "default": "1"
+    },
+    {
+      "name": "TrafficType",
+      "type": "category",
+      "categories": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "2",
+        "20",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "default": "2"
+    },
+    {
+      "name": "VisitorType",
+      "type": "category",
+      "categories": [
+        "New_Visitor",
+        "Other",
+        "Returning_Visitor"
+      ],
+      "default": "Returning_Visitor"
+    },
+    {
+      "name": "Weekend",
+      "type": "category",
+      "categories": [
+        "False",
+        "True"
+      ],
+      "default": "False"
+    }
+  ],
+  "sample_input": {
+    "Administrative": 0,
+    "Administrative_Duration": 0.0,
+    "Informational": 0,
+    "Informational_Duration": 0.0,
+    "ProductRelated": 12,
+    "ProductRelated_Duration": 482.5,
+    "BounceRates": 0.02,
+    "ExitRates": 0.04,
+    "PageValues": 0.0,
+    "SpecialDay": 0.0,
+    "Month": "Nov",
+    "OperatingSystems": "1",
+    "Browser": "2",
+    "Region": "1",
+    "TrafficType": "10",
+    "VisitorType": "Returning_Visitor",
+    "Weekend": "False"
+  },
+  "sample_prediction": {
+    "probability_purchase": 0.0683,
+    "predicted_class": 0,
+    "threshold": 0.42,
+    "actual_class": 0
+  }
+}

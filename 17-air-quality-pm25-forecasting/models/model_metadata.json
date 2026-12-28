@@ -1,0 +1,244 @@
+{
+  "project_slug": "17-air-quality-pm25-forecasting",
+  "title": "Beijing Air Quality PM2.5 Prediction",
+  "domain": "Environment / Climate",
+  "task_type": "Chronological Time-Series Regression",
+  "dataset_source": "UCI Machine Learning Repository \u2014 Beijing PM2.5 Data (2010\u20132014)",
+  "dataset_files": [
+    "PRSA_data_2010.1.1-2014.12.31.csv"
+  ],
+  "rows_raw": 43824,
+  "cols_raw": 13,
+  "rows_clean": 41757,
+  "target_column": "pm2.5",
+  "target_description": "Hourly PM2.5 concentration (\u00b5g/m\u00b3); Train 2010\u20132013, Test unseen 2014",
+  "predictor_module": "predict.py",
+  "best_model": "ExtraTrees",
+  "model_file": "models/best_model.joblib",
+  "test_metrics": {
+    "RMSE": 62.724591450929005,
+    "MAE": 43.27392305049168,
+    "R2": 0.5502100265931898,
+    "Baseline_Mean_MAE": 69.16114352827394
+  },
+  "ablation_study": [
+    {
+      "Model": "Ridge",
+      "Features": "Raw (10)",
+      "TSCV_RMSE": 80.515,
+      "Test2014_RMSE": 80.481,
+      "Test2014_R2": 0.26
+    },
+    {
+      "Model": "Ridge",
+      "Features": "Engineered (18)",
+      "TSCV_RMSE": 73.601,
+      "Test2014_RMSE": 70.844,
+      "Test2014_R2": 0.426
+    },
+    {
+      "Model": "LightGBM",
+      "Features": "Raw (10)",
+      "TSCV_RMSE": 75.813,
+      "Test2014_RMSE": 63.621,
+      "Test2014_R2": 0.537
+    },
+    {
+      "Model": "LightGBM",
+      "Features": "Engineered (18)",
+      "TSCV_RMSE": 74.362,
+      "Test2014_RMSE": 63.345,
+      "Test2014_R2": 0.541
+    }
+  ],
+  "model_comparison": [
+    {
+      "Model": "ExtraTrees",
+      "TSCV_RMSE": 70.563,
+      "TSCV_R2": 0.417,
+      "Test2014_RMSE": 62.725,
+      "Test2014_MAE": 43.274,
+      "Test2014_R2": 0.55
+    },
+    {
+      "Model": "XGBoost",
+      "TSCV_RMSE": 73.436,
+      "TSCV_R2": 0.372,
+      "Test2014_RMSE": 62.193,
+      "Test2014_MAE": 42.516,
+      "Test2014_R2": 0.558
+    },
+    {
+      "Model": "Ridge",
+      "TSCV_RMSE": 73.601,
+      "TSCV_R2": 0.364,
+      "Test2014_RMSE": 70.844,
+      "Test2014_MAE": 50.514,
+      "Test2014_R2": 0.426
+    },
+    {
+      "Model": "LightGBM",
+      "TSCV_RMSE": 73.903,
+      "TSCV_R2": 0.365,
+      "Test2014_RMSE": 63.272,
+      "Test2014_MAE": 42.82,
+      "Test2014_R2": 0.542
+    },
+    {
+      "Model": "HistGradientBoost",
+      "TSCV_RMSE": 74.081,
+      "TSCV_R2": 0.361,
+      "Test2014_RMSE": 62.968,
+      "Test2014_MAE": 42.798,
+      "Test2014_R2": 0.547
+    },
+    {
+      "Model": "RandomForest",
+      "TSCV_RMSE": 75.688,
+      "TSCV_R2": 0.334,
+      "Test2014_RMSE": 65.779,
+      "Test2014_MAE": 44.511,
+      "Test2014_R2": 0.505
+    }
+  ],
+  "engineered_features": [
+    "hour_sin / hour_cos = sin/cos(2\u03c0 * hour / 24)",
+    "month_sin / month_cos = sin/cos(2\u03c0 * month / 12)",
+    "dew_spread = TEMP - DEWP",
+    "log_wind = log1p(max(Iws, 0))",
+    "is_winter_heating = month in [11,12,1,2,3]",
+    "temp_x_pres = TEMP * PRES / 10000"
+  ],
+  "input_features": [
+    {
+      "name": "month",
+      "type": "float",
+      "min": 1.0,
+      "median": 7.0,
+      "max": 12.0
+    },
+    {
+      "name": "day",
+      "type": "float",
+      "min": 1.0,
+      "median": 16.0,
+      "max": 31.0
+    },
+    {
+      "name": "hour",
+      "type": "float",
+      "min": 0.0,
+      "median": 12.0,
+      "max": 23.0
+    },
+    {
+      "name": "DEWP",
+      "type": "float",
+      "min": -40.0,
+      "median": 2.0,
+      "max": 28.0
+    },
+    {
+      "name": "TEMP",
+      "type": "float",
+      "min": -19.0,
+      "median": 14.0,
+      "max": 42.0
+    },
+    {
+      "name": "PRES",
+      "type": "float",
+      "min": 991.0,
+      "median": 1016.0,
+      "max": 1046.0
+    },
+    {
+      "name": "cbwd",
+      "type": "category",
+      "categories": [
+        "NE",
+        "NW",
+        "SE",
+        "cv"
+      ],
+      "default": "SE"
+    },
+    {
+      "name": "Iws",
+      "type": "float",
+      "min": 0.45,
+      "median": 5.37,
+      "max": 565.49
+    },
+    {
+      "name": "Is",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 27.0
+    },
+    {
+      "name": "Ir",
+      "type": "float",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 36.0
+    }
+  ],
+  "model_columns": [
+    "month",
+    "day",
+    "hour",
+    "DEWP",
+    "TEMP",
+    "PRES",
+    "cbwd",
+    "Iws",
+    "Is",
+    "Ir",
+    "hour_sin",
+    "hour_cos",
+    "month_sin",
+    "month_cos",
+    "dew_spread",
+    "log_wind",
+    "is_winter_heating",
+    "temp_x_pres"
+  ],
+  "sample_input": {
+    "month": 1,
+    "day": 1,
+    "hour": 0,
+    "DEWP": -20,
+    "TEMP": 7.0,
+    "PRES": 1014.0,
+    "cbwd": "NW",
+    "Iws": 143.48,
+    "Is": 0,
+    "Ir": 0,
+    "hour_sin": 0.0,
+    "hour_cos": 1.0,
+    "month_sin": 0.49999999999999994,
+    "month_cos": 0.8660254037844387,
+    "dew_spread": 27.0,
+    "log_wind": 4.973141089668675,
+    "is_winter_heating": 1.0,
+    "temp_x_pres": 0.7098
+  },
+  "sample_raw_input": {
+    "month": 1,
+    "day": 1,
+    "hour": 0,
+    "DEWP": -20,
+    "TEMP": 7.0,
+    "PRES": 1014.0,
+    "cbwd": "NW",
+    "Iws": 143.48,
+    "Is": 0,
+    "Ir": 0
+  },
+  "sample_prediction": {
+    "predicted_pm25": 38.2,
+    "actual_pm25": 24.0
+  }
+}

@@ -1,0 +1,14 @@
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Keep data/ and models/*.joblib committed intentionally for portfolio & frontend use
